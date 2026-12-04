@@ -128,6 +128,21 @@
             display: block;
         }
 
+                h2 { font-size: 1.15rem; color: #115e59; margin-bottom: 15px; border-bottom: 2px solid #f0fdfa; padding-bottom: 5px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
+        label { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
+        input, select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; }
+        .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: white; }
+        .btn-primary { background-color: #0f766e; }
+        .btn-export { background-color: #2563eb; margin-bottom: 10px; }
+        .btn-delete { background-color: #ef4444; padding: 4px 8px; font-size: 0.75rem; }
+        .table-responsive { overflow-x: auto; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { padding: 8px 10px; border: 1px solid #cbd5e1; text-align: left; }
+        th { background-color: #f0fdfa; color: #115e59; }
+
+
         .placeholder-box {
             text-align: center;
             padding: 40px 20px;
@@ -175,12 +190,54 @@
 
     <!-- 4. AREA KONTEN PER MENU -->
     <main>
-        <div id="menu-jurnal" class="halaman active">
-            <div class="placeholder-box">
-                <h3>Halaman Jurnal Mengajar</h3>
-                <p>Formulir jurnal akan kita pasang di tahap berikutnya.</p>
+               <div id="menu-jurnal" class="halaman active">
+            <h2>Input Jurnal Mengajar Harian</h2>
+            <form id="formJurnal" onsubmit="tambahJurnal(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="j_tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jam Ke-</label>
+                        <input type="text" id="j_jam" placeholder="Contoh: 1 - 2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelas</label>
+                        <select id="j_kelas" required>
+                            <option value="VII A">Kelas VII A</option>
+                            <option value="VII B">Kelas VII B</option>
+                            <option value="VIII A">Kelas VIII A</option>
+                            <option value="VIII B">Kelas VIII B</option>
+                            <option value="IX A">Kelas IX A</option>
+                            <option value="IX B">Kelas IX B</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Materi Pokok / Kegiatan</label>
+                    <textarea id="j_materi" rows="2" placeholder="Ringkasan materi..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Catatan / Kendala (Opsional)</label>
+                    <input type="text" id="j_catatan" placeholder="Contoh: Siswa aktif">
+                </div>
+                <button type="submit" class="btn btn-primary">+ Simpan Jurnal</button>
+            </form>
+
+            <div class="table-responsive">
+                <button class="btn btn-export" onclick="exportJurnalCSV()">📥 Unduh Excel (CSV)</button>
+                <table id="tabelJurnal">
+                    <thead>
+                        <tr>
+                            <th>No</th><th>Tanggal</th><th>Jam</th><th>Kelas</th><th>Materi</th><th>Catatan</th><th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
             </div>
         </div>
+
 
         <div id="menu-nilai" class="halaman">
             <div class="placeholder-box">
@@ -225,6 +282,52 @@
     }
 
     // Memuat ulang identitas saat aplikasi dibuka kembali
+        let dataJurnal = JSON.parse(localStorage.getItem('jurnal_guru_nh')) || [];
+
+    function renderJurnal() {
+        const tbody = document.querySelector('#tabelJurnal tbody');
+        tbody.innerHTML = dataJurnal.length ? '' : '<tr><td colspan="7" style="text-align:center;">Belum ada data jurnal.</td></tr>';
+        dataJurnal.forEach((item, i) => {
+            tbody.innerHTML += `<tr>
+                <td>${i + 1}</td><td>${item.tanggal}</td><td>${item.jam}</td><td>${item.kelas}</td>
+                <td>${item.materi}</td><td>${item.catatan || '-'}</td>
+                <td><button class="btn btn-delete" onclick="hapusJurnal(${i})">Hapus</button></td>
+            </tr>`;
+        });
+    }
+
+    function tambahJurnal(e) {
+        e.preventDefault();
+        dataJurnal.push({
+            tanggal: document.getElementById('j_tanggal').value,
+            jam: document.getElementById('j_jam').value,
+            kelas: document.getElementById('j_kelas').value,
+            materi: document.getElementById('j_materi').value,
+            catatan: document.getElementById('j_catatan').value
+        });
+        localStorage.setItem('jurnal_guru_nh', JSON.stringify(dataJurnal));
+        document.getElementById('formJurnal').reset();
+        renderJurnal();
+    }
+
+    function hapusJurnal(i) {
+        if (confirm('Hapus data ini?')) {
+            dataJurnal.splice(i, 1);
+            localStorage.setItem('jurnal_guru_nh', JSON.stringify(dataJurnal));
+            renderJurnal();
+        }
+    }
+
+    function exportJurnalCSV() {
+        if (!dataJurnal.length) return alert('Data masih kosong.');
+        let csv = ['No,Tanggal,Jam,Kelas,Materi,Catatan'];
+        dataJurnal.forEach((d, i) => csv.push(`${i+1},"${d.tanggal}","${d.jam}","${d.kelas}","${d.materi}","${d.catatan || '-'}"`));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
+        a.download = 'Jurnal_MTs_Nurul_Huda_NW_Gondang.csv';
+        a.click();
+    }
+
     window.onload = function() {
         const tersimpan = JSON.parse(localStorage.getItem('identitas_guru_nh'));
         if (tersimpan) {
@@ -233,8 +336,10 @@
             document.getElementById('id_mapel').value = tersimpan.mapel || '';
             document.getElementById('id_tapel').value = tersimpan.tapel || '';
         }
+        renderJurnal();
     };
 </script>
+
 
 </body>
 </html>
