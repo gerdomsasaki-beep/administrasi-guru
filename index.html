@@ -239,12 +239,50 @@
         </div>
 
 
-        <div id="menu-nilai" class="halaman">
-            <div class="placeholder-box">
-                <h3>Halaman Daftar Nilai</h3>
-                <p>Formulir penilaian siswa akan kita pasang di tahap berikutnya.</p>
+                <div id="menu-nilai" class="halaman">
+            <h2>Input Daftar Nilai Siswa</h2>
+            <form id="formNilai" onsubmit="tambahNilai(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Siswa</label>
+                        <input type="text" id="n_siswa" placeholder="Nama lengkap siswa" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelas</label>
+                        <select id="n_kelas" required>
+                            <option value="VII A">VII A</option>
+                            <option value="VII B">VII B</option>
+                            <option value="VIII A">VIII A</option>
+                            <option value="VIII B">VIII B</option>
+                            <option value="IX A">IX A</option>
+                            <option value="IX B">IX B</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nilai Tugas (0-100)</label>
+                        <input type="number" id="n_tugas" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nilai Ulangan/Ujian (0-100)</label>
+                        <input type="number" id="n_ujian" min="0" max="100" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">+ Simpan Nilai</button>
+            </form>
+
+            <div class="table-responsive">
+                <button class="btn btn-export" onclick="exportNilaiCSV()">📥 Unduh Daftar Nilai (Excel/CSV)</button>
+                <table id="tabelNilai">
+                    <thead>
+                        <tr>
+                            <th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Tugas</th><th>Ujian</th><th>Rata-rata</th><th>Predikat</th><th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
             </div>
         </div>
+
 
         <div id="menu-absen" class="halaman">
             <div class="placeholder-box">
@@ -328,6 +366,57 @@
         a.click();
     }
 
+        let dataNilai = JSON.parse(localStorage.getItem('nilai_guru_nh')) || [];
+
+    function renderNilai() {
+        const tbody = document.querySelector('#tabelNilai tbody');
+        tbody.innerHTML = dataNilai.length ? '' : '<tr><td colspan="8" style="text-align:center;">Belum ada data nilai.</td></tr>';
+        dataNilai.forEach((item, i) => {
+            const rata = ((parseFloat(item.tugas) + parseFloat(item.ujian)) / 2).toFixed(1);
+            let pred = rata >= 90 ? 'A (Sangat Baik)' : rata >= 80 ? 'B (Baik)' : rata >= 70 ? 'C (Cukup)' : 'D (Perlu Bimbingan)';
+            tbody.innerHTML += `<tr>
+                <td>${i + 1}</td><td>${item.siswa}</td><td>${item.kelas}</td><td>${item.tugas}</td><td>${item.ujian}</td>
+                <td><strong>${rata}</strong></td><td>${pred}</td>
+                <td><button class="btn btn-delete" onclick="hapusNilai(${i})">Hapus</button></td>
+            </tr>`;
+        });
+    }
+
+    function tambahNilai(e) {
+        e.preventDefault();
+        dataNilai.push({
+            siswa: document.getElementById('n_siswa').value,
+            kelas: document.getElementById('n_kelas').value,
+            tugas: document.getElementById('n_tugas').value,
+            ujian: document.getElementById('n_ujian').value
+        });
+        localStorage.setItem('nilai_guru_nh', JSON.stringify(dataNilai));
+        document.getElementById('formNilai').reset();
+        renderNilai();
+    }
+
+    function hapusNilai(i) {
+        if (confirm('Hapus nilai siswa ini?')) {
+            dataNilai.splice(i, 1);
+            localStorage.setItem('nilai_guru_nh', JSON.stringify(dataNilai));
+            renderNilai();
+        }
+    }
+
+    function exportNilaiCSV() {
+        if (!dataNilai.length) return alert('Data nilai masih kosong.');
+        let csv = ['No,Nama Siswa,Kelas,Tugas,Ujian,Rata-rata'];
+        dataNilai.forEach((d, i) => {
+            const rata = ((parseFloat(d.tugas) + parseFloat(d.ujian)) / 2).toFixed(1);
+            csv.push(`${i+1},"${d.siswa}","${d.kelas}",${d.tugas},${d.ujian},${rata}`);
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
+        a.download = 'Daftar_Nilai_MTs_Nurul_Huda_NW_Gondang.csv';
+        a.click();
+    }
+
+
     window.onload = function() {
         const tersimpan = JSON.parse(localStorage.getItem('identitas_guru_nh'));
         if (tersimpan) {
@@ -336,8 +425,11 @@
             document.getElementById('id_mapel').value = tersimpan.mapel || '';
             document.getElementById('id_tapel').value = tersimpan.tapel || '';
         }
+        
         renderJurnal();
+        renderNilai();
     };
+
 </script>
 
 
