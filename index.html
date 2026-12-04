@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APLIKASI ADMINISTRASI GURU | MTS. NURUL HUDA NW GONDANG</title>
     <style>
-        /* Pengaturan Dasar */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -16,9 +15,9 @@
         body {
             background-color: #f8fafc;
             padding: 15px;
+            color: #1e293b;
         }
 
-        /* Bingkai Utama Aplikasi */
         .container {
             max-width: 900px;
             margin: 0 auto;
@@ -29,7 +28,7 @@
             border: 1px solid #cbd5e1;
         }
 
-        /* Bagian Judul / Nama Aplikasi */
+        /* Header Nama Aplikasi */
         header {
             background: linear-gradient(135deg, #0f766e, #115e59);
             color: white;
@@ -49,15 +48,94 @@
             font-weight: 500;
         }
 
-        /* Area Konten Sementara */
+        /* Panel Identitas Guru */
+        .identitas-box {
+            background-color: #f0fdfa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .identitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .identitas-box input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #99f6e4;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            background: #ffffff;
+        }
+
+        .identitas-box input:focus {
+            outline: none;
+            border-color: #0f766e;
+        }
+
+        .status-simpan {
+            font-size: 0.75rem;
+            color: #0f766e;
+            margin-top: 6px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Menu Navigasi */
+        nav {
+            display: flex;
+            background-color: #e2e8f0;
+            border-bottom: 1px solid #cbd5e1;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .nav-btn.active {
+            background-color: #ffffff;
+            color: #0f766e;
+            border-top: 3px solid #0f766e;
+        }
+
+        /* Area Konten */
         main {
-            padding: 40px 20px;
-            text-align: center;
-            color: #64748b;
+            padding: 30px 20px;
             min-height: 250px;
         }
 
-        /* Bagian Bawah */
+        .halaman {
+            display: none;
+        }
+
+        .halaman.active {
+            display: block;
+        }
+
+        .placeholder-box {
+            text-align: center;
+            padding: 40px 20px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            color: #64748b;
+        }
+
         footer {
             text-align: center;
             padding: 12px;
@@ -71,21 +149,92 @@
 <body>
 
 <div class="container">
-    <!-- NAMA APLIKASI -->
+    <!-- 1. NAMA APLIKASI -->
     <header>
         <h1>APLIKASI ADMINISTRASI GURU</h1>
         <p>MTS. NURUL HUDA NW GONDANG</p>
     </header>
 
-    <!-- AREA KONTEN (AKAN DIISI MENU & FITUR DI TAHAP BERIKUTNYA) -->
+    <!-- 2. IDENTITAS GURU (OTOMATIS TERSIMPAN) -->
+    <section class="identitas-box">
+        <div class="identitas-grid">
+            <input type="text" id="id_nama" placeholder="Nama Guru & Gelar" oninput="simpanIdentitas()">
+            <input type="text" id="id_nip" placeholder="NIP / NUPTK / PegID" oninput="simpanIdentitas()">
+            <input type="text" id="id_mapel" placeholder="Mata Pelajaran" oninput="simpanIdentitas()">
+            <input type="text" id="id_tapel" placeholder="Tahun Ajaran (cth: 2026/2027)" oninput="simpanIdentitas()">
+        </div>
+        <div class="status-simpan" id="infoSimpan">*Data identitas otomatis tersimpan di browser</div>
+    </section>
+
+    <!-- 3. MENU NAVIGASI -->
+    <nav>
+        <button class="nav-btn active" onclick="pindahMenu('menu-jurnal', this)">📖 Jurnal Mengajar</button>
+        <button class="nav-btn" onclick="pindahMenu('menu-nilai', this)">📊 Daftar Nilai</button>
+        <button class="nav-btn" onclick="pindahMenu('menu-absen', this)">✅ Presensi Siswa</button>
+    </nav>
+
+    <!-- 4. AREA KONTEN PER MENU -->
     <main>
-        <p>Selamat datang. Kerangka aplikasi berhasil dibuat.</p>
+        <div id="menu-jurnal" class="halaman active">
+            <div class="placeholder-box">
+                <h3>Halaman Jurnal Mengajar</h3>
+                <p>Formulir jurnal akan kita pasang di tahap berikutnya.</p>
+            </div>
+        </div>
+
+        <div id="menu-nilai" class="halaman">
+            <div class="placeholder-box">
+                <h3>Halaman Daftar Nilai</h3>
+                <p>Formulir penilaian siswa akan kita pasang di tahap berikutnya.</p>
+            </div>
+        </div>
+
+        <div id="menu-absen" class="halaman">
+            <div class="placeholder-box">
+                <h3>Halaman Presensi Siswa</h3>
+                <p>Formulir kehadiran siswa akan kita pasang di tahap berikutnya.</p>
+            </div>
+        </div>
     </main>
 
     <footer>
         &copy; 2026 MTs. Nurul Huda NW Gondang
     </footer>
 </div>
+
+<script>
+    // Fungsi berpindah antar tab menu
+    function pindahMenu(idHalaman, tombol) {
+        document.querySelectorAll('.halaman').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(idHalaman).classList.add('active');
+        tombol.classList.add('active');
+    }
+
+    // Fungsi menyimpan identitas guru otomatis
+    function simpanIdentitas() {
+        const data = {
+            nama: document.getElementById('id_nama').value,
+            nip: document.getElementById('id_nip').value,
+            mapel: document.getElementById('id_mapel').value,
+            tapel: document.getElementById('id_tapel').value
+        };
+        localStorage.setItem('identitas_guru_nh', JSON.stringify(data));
+        document.getElementById('infoSimpan').innerText = "✓ Identitas tersimpan otomatis";
+    }
+
+    // Memuat ulang identitas saat aplikasi dibuka kembali
+    window.onload = function() {
+        const tersimpan = JSON.parse(localStorage.getItem('identitas_guru_nh'));
+        if (tersimpan) {
+            document.getElementById('id_nama').value = tersimpan.nama || '';
+            document.getElementById('id_nip').value = tersimpan.nip || '';
+            document.getElementById('id_mapel').value = tersimpan.mapel || '';
+            document.getElementById('id_tapel').value = tersimpan.tapel || '';
+        }
+    };
+</script>
 
 </body>
 </html>
