@@ -4,468 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APLIKASI ADMINISTRASI GURU | MTS. NURUL HUDA NW GONDANG</title>
-        <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #ecfdf5; padding: 15px; color: #064e3b; }
-        .container { max-width: 950px; margin: 0 auto; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 10px rgba(6, 78, 59, 0.12); overflow: hidden; border: 1px solid #a7f3d0; }
-        
-        /* Header Hijau Madrasah & Aksen Emas */
-        header { background: linear-gradient(135deg, #047857, #064e3b); color: #ffffff; padding: 22px 20px; text-align: center; border-bottom: 4px solid #f59e0b; }
-        header h1 { font-size: 1.45rem; margin-bottom: 4px; letter-spacing: 0.5px; }
-        header p { font-size: 0.95rem; color: #fde68a; font-weight: 600; }
-
-        /* Identitas & Kelola Kelas */
-        .panel-atas { background-color: #d1fae5; padding: 15px 20px; border-bottom: 1px solid #6ee7b7; }
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-        .bar-kelas { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        input, select, textarea { padding: 8px 10px; border: 1px solid #34d399; border-radius: 5px; font-size: 0.85rem; background: #ffffff; color: #064e3b; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: #047857; box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.2); }
-        .info-simpan { font-size: 0.75rem; color: #065f46; margin-top: 6px; text-align: right; font-style: italic; font-weight: 500; }
-
-        /* Navigasi */
-        nav { display: flex; background-color: #a7f3d0; border-bottom: 1px solid #6ee7b7; overflow-x: auto; }
-        .nav-btn { flex: 1; padding: 12px 15px; border: none; background: none; cursor: pointer; font-weight: 600; color: #065f46; font-size: 0.9rem; white-space: nowrap; transition: 0.2s; }
-        .nav-btn:hover { background-color: #6ee7b7; }
-        .nav-btn.active { background-color: #ffffff; color: #047857; border-top: 3px solid #047857; }
-
-        /* Konten & Form */
-        main { padding: 20px; min-height: 280px; }
-        .halaman { display: none; }
-        .halaman.active { display: block; }
-        h2 { font-size: 1.1rem; color: #047857; margin-bottom: 15px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
-        .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
-        label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #065f46; }
-        
-        /* Tombol & Tabel */
-        .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: #ffffff; transition: 0.2s; }
-        .btn-primary { background-color: #059669; }
-        .btn-primary:hover { background-color: #047857; }
-        .btn-export { background-color: #d97706; margin-bottom: 10px; }
-        .btn-export:hover { background-color: #b45309; }
-        .btn-delete { background-color: #dc2626; padding: 6px 10px; font-size: 0.8rem; }
-        .btn-delete:hover { background-color: #b91c1c; }
-        .table-responsive { overflow-x: auto; margin-top: 20px; border-top: 1px solid #a7f3d0; padding-top: 15px; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        th, td { padding: 8px 10px; border: 1px solid #a7f3d0; text-align: left; }
-        th { background-color: #d1fae5; color: #064e3b; }
-        tr:nth-child(even) { background-color: #f0fdf4; }
-        .placeholder { text-align: center; padding: 40px 20px; border: 2px dashed #6ee7b7; border-radius: 8px; color: #047857; background-color: #f0fdf4; }
-        footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background-color: #d1fae5; border-top: 1px solid #6ee7b7; font-weight: 500; }
-    
-               /* --- GAYA HALAMAN LOGIN --- */
-        .login-wrapper { display: flex; min-height: 520px; background: #ffffff; }
-        .login-kiri { flex: 1; background: linear-gradient(rgba(6, 78, 59, 0.85), rgba(4, 120, 87, 0.9)), url('https://unsplash.com') center/cover; color: #fff; padding: 35px 30px; display: flex; flex-direction: column; justify-content: center; }
-        .login-box-info { background: rgba(4, 120, 87, 0.65); padding: 25px; border-radius: 8px; border-left: 4px solid #f59e0b; backdrop-filter: blur(3px); }
-        .login-box-info h2 { color: #ffffff; border: none; font-size: 1.35rem; margin-bottom: 10px; padding: 0; line-height: 1.4; }
-        .login-box-info p { font-size: 0.88rem; line-height: 1.6; color: #ecfdf5; margin-bottom: 18px; }
-        .badge-tahun { display: inline-block; padding: 6px 16px; border: 1.5px solid #ffffff; border-radius: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
-
-        .login-kanan { flex: 1.3; padding: 35px 40px; display: flex; flex-direction: column; justify-content: center; background: #ffffff; }
-        .login-judul { text-align: center; font-size: 1.3rem; font-weight: 700; color: #1e293b; margin-bottom: 25px; }
-        .input-icon-wrap { position: relative; display: flex; align-items: center; }
-        .input-icon-wrap input { width: 100%; padding-left: 34px; padding-right: 34px; height: 40px; }
-        .icon-kiri { position: absolute; left: 10px; color: #64748b; font-size: 0.95rem; }
-        .icon-kanan { position: absolute; right: 10px; color: #64748b; cursor: pointer; font-size: 0.9rem; user-select: none; }
-        .error-text { color: #dc2626; font-size: 0.78rem; margin-top: 4px; display: none; }
-        .login-opsi { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin: 12px 0 18px; color: #475569; }
-        .login-opsi a { color: #047857; text-decoration: none; font-weight: 600; }
-        .btn-login-submit { background-color: #059669; color: #fff; padding: 10px 26px; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-        .btn-login-submit:hover { background-color: #047857; }
-        .link-daftar { margin-top: 14px; font-size: 0.85rem; color: #475569; }
-        .link-daftar span { color: #047857; font-weight: 600; cursor: pointer; text-decoration: underline; }
-        .login-footer-sub { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 35px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-
-        @media (max-width: 720px) { .login-wrapper { flex-direction: column; } .login-kanan { padding: 25px 20px; } }
- 
-        
-        
-        
-        
-        
-        
-        </style>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- HALAMAN LOGIN (MUNCUL PERTAMA KALI) -->
-<div class="container" id="halaman_login">
-    <div class="login-wrapper">
-        <!-- Kolom Kiri: Panel Informasi Hijau -->
-        <div class="login-kiri">
-            <div class="login-box-info">
+<!-- 1. TAMPILAN LOGIN & PENDAFTARAN -->
+<div class="container" id="layar_login">
+    <div class="login-wrap">
+        <div class="kiri">
+            <div class="info-card">
                 <h2>Administrasi Guru Digital<br>MTs. Nurul Huda NW Gondang</h2>
-                <p>Dikembangkan secara profesional, transparan, dan akuntabel dalam rangka kelancaran administrasi pembelajaran serta peningkatan mutu pendidikan madrasah.</p>
-                <span class="badge-tahun">TAHUN AJARAN 2026/2027</span>
+                <p>Dikembangkan secara profesional, transparan, dan akuntabel dalam rangka kelancaran administrasi pembelajaran serta peningkatan mutu madrasah.</p>
+                <span class="badge">TAHUN AJARAN 2026/2027</span>
             </div>
         </div>
 
-        <!-- Kolom Kanan: Form Login & Daftar -->
-        <div class="login-kanan">
-            <!-- FORM LOGIN -->
-            <div id="form_masuk_box">
-                <div class="login-judul">Aplikasi Administrasi Guru Berbasis Elektronik</div>
-                
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> NIP / NUPTK atau Email</label>
-                    <div class="input-icon-wrap">
-                        <span class="icon-kiri">👤</span>
-                        <input type="text" id="login_user" placeholder="Masukkan NIP / NUPTK atau Email">
-                    </div>
-                    <div class="error-text" id="err_user">NIP/Email tidak boleh kosong!</div>
+        <div class="kanan">
+            <!-- BOX LOGIN -->
+            <div id="box_login">
+                <div class="judul-form">Aplikasi Administrasi Guru Berbasis Elektronik</div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> NIP / NUPTK atau Email</label>
+                    <input type="text" id="in_user" placeholder="Masukkan NIP / NUPTK atau Email">
+                    <div class="err" id="err_user">NIP atau Email tidak boleh kosong!</div>
                 </div>
-
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> Password</label>
-                    <div class="input-icon-wrap">
-                        <span class="icon-kiri">🔒</span>
-                        <input type="password" id="login_pass" placeholder="Password">
-                        <span class="icon-kanan" onclick="togglePass('login_pass')">👁️</span>
-                    </div>
-                    <div class="error-text" id="err_pass">Password tidak boleh kosong!</div>
-                    <div class="error-text" id="err_pass_min">Password minimal 6 karakter</div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> Password</label>
+                    <input type="password" id="in_pass" placeholder="Password">
+                    <div class="err" id="err_pass">Password tidak boleh kosong!</div>
+                    <div class="err" id="err_min">Password minimal 6 karakter</div>
                 </div>
-
-                <div class="login-opsi">
-                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; cursor:pointer; margin:0;">
-                        <input type="checkbox" id="remember_me"> Remember me
+                <div class="opsi-row">
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin:0; cursor:pointer;">
+                        <input type="checkbox" style="width:auto;"> Remember me
                     </label>
-                    <a href="#" onclick="alert('Silakan hubungi Operator/Admin MTs. Nurul Huda NW Gondang untuk reset password.'); return false;">Lupa Password?</a>
+                    <a href="javascript:void(0)" onclick="alert('Hubungi Operator Madrasah untuk reset password.')" style="color:#047857; text-decoration:none; font-weight:600;">Lupa Password?</a>
                 </div>
-
-                <button type="button" class="btn-login-submit" onclick="prosesLogin()">Login</button>
-
-                <div class="link-daftar">
-                    Belum punya akun? 
-                    <a href="javascript:void(0)" 
-                        onclick="tampilFormDaftar(true)" 
-                        style="color: #047857; 
-                        font-weight: 700; 
-                        text-decoration: underline; 
-                        cursor: pointer;">Daftar</a>
-                </div>
-
-            </div>
-
-            <!-- FORM PENDAFTARAN GURU BARU -->
-            <div id="form_daftar_box" style="display: none;">
-                <div class="login-judul">Pendaftaran Akun Guru Baru</div>
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> Nama Lengkap & Gelar</label>
-                    <input type="text" id="reg_nama_full" placeholder="Contoh: Ahmad Fauzi, S.Pd">
-                </div>
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> NIP / NUPTK atau Email (Untuk Login)</label>
-                    <input type="text" id="reg_user_login" placeholder="Masukkan NIP atau Email aktif">
-                </div>
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> Mata Pelajaran</label>
-                    <select id="reg_mapel_login">
-                        <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
-                        <option value="Akidah Akhlak">Akidah Akhlak</option>
-                        <option value="Fikih">Fikih</option>
-                        <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
-                        <option value="Bahasa Arab">Bahasa Arab</option>
-                        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
-                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
-                        <option value="Matematika">Matematika</option>
-                        <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
-                        <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
-                        <option value="Bahasa Inggris">Bahasa Inggris</option>
-                        <option value="PJOK">PJOK</option>
-                        <option value="Informatika">Informatika</option>
-                        <option value="Seni Budaya / Prakarya">Seni Budaya / Prakarya</option>
-                        <option value="Ke-NW-an">Ke-NW-an</option>
-                        <option value="Bahasa Daerah (Sasak)">Bahasa Daerah (Sasak)</option>
-                        <option value="Tahfidz Al-Qur'an">Tahfidz Al-Qur'an</option>
-                        <option value="Bimbingan Konseling (BK)">Bimbingan Konseling (BK)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label><span style="color:#dc2626;">*</span> Buat Password (Minimal 6 karakter)</label>
-                    <input type="password" id="reg_pass_baru" placeholder="Minimal 6 karakter">
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 15px;">
-                    <button type="button" class="btn-login-submit" onclick="prosesDaftarGuru()">Daftar & Masuk</button>
-                    <button type="button" class="btn btn-delete" style="padding: 10px 18px;" onclick="tampilFormDaftar(false)">Kembali ke Login</button>
+                <button type="button" class="btn-hijau" onclick="aksiLogin()">Login</button>
+                <div style="margin-top: 15px; font-size: 0.88rem;">
+                    Belum punya akun? <a href="javascript:void(0)" class="tautan" onclick="bukaDaftar(true)">Daftar</a>
                 </div>
             </div>
 
-            <div class="login-footer-sub">
+            <!-- BOX PENDAFTARAN GURU -->
+            <div id="box_daftar" style="display: none;">
+                <div class="judul-form">Pendaftaran Akun Guru Baru</div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> Nama Lengkap & Gelar</label>
+                    <input type="text" id="reg_nama" placeholder="Contoh: Ahmad Fauzi, S.Pd">
+                </div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> NIP / NUPTK atau Email (Untuk Login)</label>
+                    <input type="text" id="reg_user" placeholder="Contoh: guru@mtsnurulhuda.sch.id">
+                </div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> Mata Pelajaran MTs</label>
+                    <select id="reg_mapel"></select>
+                </div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> Tahun Ajaran</label>
+                    <select id="reg_tapel"></select>
+                </div>
+                <div class="grup">
+                    <label><span class="bintang">*</span> Password Baru (Minimal 6 karakter)</label>
+                    <input type="password" id="reg_pass" placeholder="Buat password minimal 6 karakter">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 16px;">
+                    <button type="button" class="btn-hijau" onclick="aksiDaftar()">Simpan & Daftar</button>
+                    <button type="button" class="btn-merah" onclick="bukaDaftar(false)">Batal / Login</button>
+                </div>
+            </div>
+
+            <div class="sub-footer">
                 <span>MTs. Nurul Huda NW Gondang</span>
-                <span>Kementerian Agama Republik Indonesia</span>
+                <span>Kementerian Agama RI</span>
             </div>
         </div>
     </div>
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang All Rights Reserved.</footer>
 </div>
 
-    
-<div class="container" id="aplikasi_utama" style="display: none;">
-    <!-- JUDUL APLIKASI -->
+<!-- 2. TAMPILAN DASBOR SETELAH BERHASIL LOGIN -->
+<div class="container" id="layar_aplikasi" style="display: none;">
     <header>
         <h1>APLIKASI ADMINISTRASI GURU</h1>
         <p>MTS. NURUL HUDA NW GONDANG</p>
+        <div id="info_guru_login" style="margin-top: 8px; font-size: 0.85rem; color: #ecfdf5;"></div>
+        <button onclick="aksiLogout()" class="btn-merah" style="margin-top: 10px; padding: 5px 14px; font-size: 0.8rem;">Keluar / Logout</button>
     </header>
-
-        <!-- IDENTITAS & PENDAFTARAN GURU MANDIRI -->
-    <section class="panel-atas">
-        <!-- Baris 1: Pilih Guru Aktif -->
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
-            <label style="margin: 0; font-size: 0.9rem;">👤 Guru Aktif:</label>
-            <select id="pilih_guru_aktif" onchange="gantiGuruAktif()" style="flex: 2; min-width: 220px; font-weight: 600;"></select>
-            <button type="button" class="btn btn-primary" onclick="bukaFormDaftarGuru()">+ Daftar Guru Baru</button>
-            <button type="button" class="btn btn-delete" onclick="hapusGuruTerpilih()">Hapus Guru</button>
-        </div>
-
-        <!-- Baris 2: Form Pendaftaran Guru (Tersembunyi, muncul saat tombol diklik) -->
-        <div id="box_daftar_guru" style="display: none; background: #ffffff; padding: 12px; border-radius: 6px; border: 1px solid #34d399; margin-bottom: 10px;">
-            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: #047857;">Formulir Pendaftaran Guru Baru:</div>
-            <div class="grid-4">
-                <input type="text" id="reg_nama" placeholder="Nama Lengkap & Gelar">
-                <input type="text" id="reg_nip" placeholder="NIP / NUPTK / PegID">
-                <select id="reg_mapel">
-    <option value="">-- Pilih Mata Pelajaran MTs --</option>
-    <optgroup label="Rumpun Pendidikan Agama Islam (PAI)">
-        <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
-        <option value="Akidah Akhlak">Akidah Akhlak</option>
-        <option value="Fikih">Fikih</option>
-        <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
-        <option value="Bahasa Arab">Bahasa Arab</option>
-    </optgroup>
-    <optgroup label="Mata Pelajaran Umum">
-        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
-        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
-        <option value="Matematika">Matematika</option>
-        <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
-        <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
-        <option value="Bahasa Inggris">Bahasa Inggris</option>
-        <option value="PJOK">PJOK</option>
-        <option value="Informatika">Informatika</option>
-        <option value="Seni Budaya / Prakarya">Seni Budaya / Prakarya</option>
-    </optgroup>
-    <optgroup label="Muatan Lokal & Kekhasan Madrasah">
-        <option value="Ke-NW-an">Ke-NW-an</option>
-        <option value="Bahasa Daerah (Sasak)">Bahasa Daerah (Sasak)</option>
-        <option value="Tahfidz Al-Qur'an">Tahfidz Al-Qur'an</option>
-        <option value="Bimbingan Konseling (BK)">Bimbingan Konseling (BK)</option>
-    </optgroup>
-</select>
-                <select id="reg_tapel">
-                    <option value="2026/2027">2026/2027</option>
-                    <option value="2027/2028">2027/2028</option>
-                    <!-- option value="2028/2029">2028/2029</option>
-                    <option value="2029/2030">2029/2030</option>
-                    <option value="2030/2031">2030/2031</option>
-                    <option value="2031/2032">2031/2032</option>
-                    <option value="2032/2033">2032/2033</option>
-                    <option value="2033/2034">2033/2034</option>
-                    <option value="2034/2035">2034/2035</option>
-                    <option value="2035/2036">2035/2036</option -->
-</select>
-
-
-
-
-                
-            </div>
-            <div style="margin-top: 8px; display: flex; gap: 8px;">
-                <button type="button" class="btn btn-primary" onclick="simpanGuruBaru()">✓ Simpan & Gunakan Profil</button>
-                <button type="button" class="btn btn-delete" onclick="bukaFormDaftarGuru()">Batal</button>
-            </div>
-        </div>
-
-        <!-- Baris 3: Kelola Daftar Kelas -->
-        <div class="bar-kelas" style="border-top: 1px dashed #6ee7b7; padding-top: 10px;">
-            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 1; min-width: 180px;">
-            <button type="button" class="btn btn-primary" onclick="tambahKelas()">+ Tambah Kelas</button>
-        </div>
-        <div class="info-simpan" id="infoSimpan">*Silakan pilih nama Anda atau klik "+ Daftar Guru Baru"</div>
-    </section>
-
-
-    <!-- MENU NAVIGASI -->
-    <nav>
-        <button class="nav-btn active" onclick="bukaMenu('menu-jurnal', this)">📖 Jurnal Mengajar</button>
-        <button class="nav-btn" onclick="bukaMenu('menu-nilai', this)">📊 Daftar Nilai</button>
-        <button class="nav-btn" onclick="bukaMenu('menu-absen', this)">✅ Presensi Siswa</button>
-    </nav>
-
-    <!-- AREA KONTEN -->
-    <main>
-        <div id="menu-jurnal" class="halaman active">
-            <div class="placeholder">Siap diisi Menu Jurnal Mengajar (Tahap 2)</div>
-        </div>
-        <div id="menu-nilai" class="halaman">
-            <div class="placeholder">Siap diisi Menu Daftar Nilai (Tahap 3)</div>
-        </div>
-        <div id="menu-absen" class="halaman">
-            <div class="placeholder">Siap diisi Menu Presensi Siswa (Tahap 4)</div>
-        </div>
-    </main>
-
+    <div style="padding: 40px 20px; text-align: center; color: #064e3b;">
+        <h3>Selamat Datang di Ruang Kerja Guru!</h3>
+        <p style="margin-top: 8px; font-size: 0.9rem;">Sistem Login & Pendaftaran Guru sudah aktif. Menu administrasi siap kita pasang di sini pada tahap berikutnya.</p>
+    </div>
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang</footer>
 </div>
 
-<script>
-    // 1. Navigasi Menu
-    function bukaMenu(idMenu, tombol) {
-        document.querySelectorAll('.halaman').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById(idMenu).classList.add('active');
-        tombol.classList.add('active');
-    }
-
-        // 2. Manajemen Pendaftaran & Pilih Guru
-    let daftarGuru = JSON.parse(localStorage.getItem('daftar_guru_nh')) || [];
-    let indexGuruAktif = localStorage.getItem('guru_aktif_nh') || 0;
-
-    function bukaFormDaftarGuru() {
-        const box = document.getElementById('box_daftar_guru');
-        box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function segarkanDaftarGuru() {
-        const select = document.getElementById('pilih_guru_aktif');
-        select.innerHTML = '';
-        if (daftarGuru.length === 0) {
-            select.innerHTML = '<option value="">-- Belum ada guru terdaftar (Klik Daftar Guru Baru) --</option>';
-            document.getElementById('infoSimpan').innerText = "*Klik tombol '+ Daftar Guru Baru' untuk mendaftarkan diri Anda";
-            return;
-        }
-        daftarGuru.forEach((g, i) => {
-            select.innerHTML += `<option value="${i}">${g.nama} — Mapel: ${g.mapel} (${g.tapel})</option>`;
-        });
-        select.value = indexGuruAktif;
-        const aktif = daftarGuru[indexGuruAktif];
-        if (aktif) {
-            document.getElementById('infoSimpan').innerText = `✓ Aktif: ${aktif.nama} | NIP/PegID: ${aktif.nip || '-'} | Mapel: ${aktif.mapel}`;
-        }
-    }
-
-    function simpanGuruBaru() {
-        const nama = document.getElementById('reg_nama').value.trim();
-        const nip = document.getElementById('reg_nip').value.trim();
-        const mapel = document.getElementById('reg_mapel').value.trim();
-        const tapel = document.getElementById('reg_tapel').value.trim() || '2026/2027';
-
-        if (!nama || !mapel) return alert('Nama Guru dan Mata Pelajaran wajib diisi!');
-
-        daftarGuru.push({ nama, nip, mapel, tapel });
-        localStorage.setItem('daftar_guru_nh', JSON.stringify(daftarGuru));
-        
-        indexGuruAktif = daftarGuru.length - 1;
-        localStorage.setItem('guru_aktif_nh', indexGuruAktif);
-
-        // Bersihkan & tutup form
-        document.getElementById('reg_nama').value = '';
-        document.getElementById('reg_nip').value = '';
-        document.getElementById('reg_mapel').value = '';
-        document.getElementById('reg_tapel').value = '';
-        bukaFormDaftarGuru();
-        segarkanDaftarGuru();
-        alert(`Selamat datang, ${nama}! Profil Anda berhasil didaftarkan.`);
-    }
-
-    function gantiGuruAktif() {
-        indexGuruAktif = document.getElementById('pilih_guru_aktif').value;
-        localStorage.setItem('guru_aktif_nh', indexGuruAktif);
-        segarkanDaftarGuru();
-        // Memperbarui tabel jika menu sudah terisi nanti
-        if (typeof renderJurnal === 'function') renderJurnal();
-        if (typeof renderNilai === 'function') renderNilai();
-    }
-
-    function hapusGuruTerpilih() {
-        if (daftarGuru.length === 0) return;
-        const aktif = daftarGuru[indexGuruAktif];
-        if (confirm(`Yakin ingin menghapus profil guru "${aktif.nama}" dari daftar?`)) {
-            daftarGuru.splice(indexGuruAktif, 1);
-            localStorage.setItem('daftar_guru_nh', JSON.stringify(daftarGuru));
-            indexGuruAktif = 0;
-            localStorage.setItem('guru_aktif_nh', 0);
-            segarkanDaftarGuru();
-        }
-    }
-
-
-    // 3. Kelola Daftar Kelas
-    let daftarKelas = JSON.parse(localStorage.getItem('kelas_guru_nh')) || ['VII A', 'VII B', 'VIII A', 'VIII B', 'IX A', 'IX B'];
-
-    function segarkanDropdownKelas() {
-        document.querySelectorAll('.pilih-kelas').forEach(select => {
-            select.innerHTML = '';
-            daftarKelas.forEach(kls => {
-                select.innerHTML += `<option value="${kls}">Kelas ${kls}</option>`;
-            });
-        });
-    }
-
-    function tambahKelas() {
-        const input = document.getElementById('input_kelas_baru');
-        const nama = input.value.trim().toUpperCase();
-        if (!nama) return alert('Ketik nama kelas terlebih dahulu!');
-        if (daftarKelas.includes(nama)) return alert('Kelas tersebut sudah ada.');
-        daftarKelas.push(nama);
-        localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
-        input.value = '';
-        segarkanDropdownKelas();
-        alert(`Kelas ${nama} berhasil ditambahkan!`);
-    }
-
-    function hapusKelasAktif(idSelect) {
-        if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
-        const kelasDipilih = document.getElementById(idSelect).value;
-        if (confirm(`Hapus Kelas ${kelasDipilih} dari daftar?`)) {
-            daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
-            localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
-            segarkanDropdownKelas();
-        }
-    }
-
-    // 4. Muat Data Awal
-    window.onload = function() {
-        
-        const sesi = JSON.parse(localStorage.getItem('sesi_aktif_nh'));
-        if (sesi) masukKeAplikasi(sesi);
-
-
-        const id = JSON.parse(localStorage.getItem('identitas_guru_nh'));
-        if (id) {
-            document.getElementById('id_nama').value = id.nama || '';
-            document.getElementById('id_nip').value = id.nip || '';
-            document.getElementById('id_mapel').value = id.mapel || '';
-            document.getElementById('id_tapel').value = id.tapel || '';
-        }
-        segarkanDaftarGuru();
-        segarkanDropdownKelas();
-        
-    };
-
-        function tampilFormDaftar(isDaftar) {
-        const boxMasuk = document.getElementById('form_masuk_box');
-        const boxDaftar = document.getElementById('form_daftar_box');
-        
-        if (isDaftar) {
-            boxMasuk.style.display = 'none';
-            boxDaftar.style.display = 'block';
-        } else {
-            boxMasuk.style.display = 'block';
-            boxDaftar.style.display = 'none';
-        }
-    }
-
-
-
-
-
-
-
-
-
-    
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
