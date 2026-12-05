@@ -179,14 +179,16 @@
             <input type="text" id="id_tapel" placeholder="Tahun Ajaran (cth: 2026/2027)" oninput="simpanIdentitas()">
         </div>
         
-        <!-- Kelola Daftar Kelas Mandiri -->
+               <!-- Kelola Daftar Kelas Mandiri -->
         <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C / IX Tahfidz)" style="flex: 1; min-width: 200px;">
-            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah Kelas</button>
-            <button type="button" class="btn btn-delete" onclick="hapusKelasTerakhir()" title="Hapus kelas terakhir">Hapus Kelas Terakhir</button>
+            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 2; min-width: 160px;">
+            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah</button>
+            
+            <select id="pilih_hapus_kelas" style="flex: 1; min-width: 130px; padding: 8px; border-radius: 5px; border: 1px solid #99f6e4;"></select>
+            <button type="button" class="btn btn-delete" onclick="hapusKelasTerpilih()" style="padding: 8px 12px; font-size: 0.85rem;">Hapus Terpilih</button>
         </div>
 
-        <div class="status-simpan" id="infoSimpan">*Data identitas otomatis tersimpan di browser</div>
+        <div class="status-simpan" id="infoSimpan">*Data kelas sudah tersimpan</div>
     </section>
 
     <!-- 3. MENU NAVIGASI -->
