@@ -64,20 +64,39 @@
         <p>MTS. NURUL HUDA NW GONDANG</p>
     </header>
 
-    <!-- IDENTITAS GURU & KELOLA KELAS -->
+        <!-- IDENTITAS & PENDAFTARAN GURU MANDIRI -->
     <section class="panel-atas">
-        <div class="grid-4">
-            <input type="text" id="id_nama" placeholder="Nama Guru & Gelar" oninput="simpanIdentitas()">
-            <input type="text" id="id_nip" placeholder="NIP / NUPTK / PegID" oninput="simpanIdentitas()">
-            <input type="text" id="id_mapel" placeholder="Mata Pelajaran" oninput="simpanIdentitas()">
-            <input type="text" id="id_tapel" placeholder="Tahun Ajaran (2026/2027)" oninput="simpanIdentitas()">
+        <!-- Baris 1: Pilih Guru Aktif -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
+            <label style="margin: 0; font-size: 0.9rem;">👤 Guru Aktif:</label>
+            <select id="pilih_guru_aktif" onchange="gantiGuruAktif()" style="flex: 2; min-width: 220px; font-weight: 600;"></select>
+            <button type="button" class="btn btn-primary" onclick="bukaFormDaftarGuru()">+ Daftar Guru Baru</button>
+            <button type="button" class="btn btn-delete" onclick="hapusGuruTerpilih()">Hapus Guru</button>
         </div>
-        <div class="bar-kelas">
+
+        <!-- Baris 2: Form Pendaftaran Guru (Tersembunyi, muncul saat tombol diklik) -->
+        <div id="box_daftar_guru" style="display: none; background: #ffffff; padding: 12px; border-radius: 6px; border: 1px solid #34d399; margin-bottom: 10px;">
+            <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: #047857;">Formulir Pendaftaran Guru Baru:</div>
+            <div class="grid-4">
+                <input type="text" id="reg_nama" placeholder="Nama Lengkap & Gelar">
+                <input type="text" id="reg_nip" placeholder="NIP / NUPTK / PegID">
+                <input type="text" id="reg_mapel" placeholder="Mata Pelajaran">
+                <input type="text" id="reg_tapel" placeholder="Tahun Ajaran (2026/2027)">
+            </div>
+            <div style="margin-top: 8px; display: flex; gap: 8px;">
+                <button type="button" class="btn btn-primary" onclick="simpanGuruBaru()">✓ Simpan & Gunakan Profil</button>
+                <button type="button" class="btn btn-delete" onclick="bukaFormDaftarGuru()">Batal</button>
+            </div>
+        </div>
+
+        <!-- Baris 3: Kelola Daftar Kelas -->
+        <div class="bar-kelas" style="border-top: 1px dashed #6ee7b7; padding-top: 10px;">
             <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 1; min-width: 180px;">
             <button type="button" class="btn btn-primary" onclick="tambahKelas()">+ Tambah Kelas</button>
         </div>
-        <div class="info-simpan" id="infoSimpan">*Identitas & daftar kelas tersimpan otomatis</div>
+        <div class="info-simpan" id="infoSimpan">*Silakan pilih nama Anda atau klik "+ Daftar Guru Baru"</div>
     </section>
+
 
     <!-- MENU NAVIGASI -->
     <nav>
@@ -111,17 +130,78 @@
         tombol.classList.add('active');
     }
 
-    // 2. Identitas Guru
-    function simpanIdentitas() {
-        const data = {
-            nama: document.getElementById('id_nama').value,
-            nip: document.getElementById('id_nip').value,
-            mapel: document.getElementById('id_mapel').value,
-            tapel: document.getElementById('id_tapel').value
-        };
-        localStorage.setItem('identitas_guru_nh', JSON.stringify(data));
-        document.getElementById('infoSimpan').innerText = "✓ Tersimpan otomatis";
+        // 2. Manajemen Pendaftaran & Pilih Guru
+    let daftarGuru = JSON.parse(localStorage.getItem('daftar_guru_nh')) || [];
+    let indexGuruAktif = localStorage.getItem('guru_aktif_nh') || 0;
+
+    function bukaFormDaftarGuru() {
+        const box = document.getElementById('box_daftar_guru');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
     }
+
+    function segarkanDaftarGuru() {
+        const select = document.getElementById('pilih_guru_aktif');
+        select.innerHTML = '';
+        if (daftarGuru.length === 0) {
+            select.innerHTML = '<option value="">-- Belum ada guru terdaftar (Klik Daftar Guru Baru) --</option>';
+            document.getElementById('infoSimpan').innerText = "*Klik tombol '+ Daftar Guru Baru' untuk mendaftarkan diri Anda";
+            return;
+        }
+        daftarGuru.forEach((g, i) => {
+            select.innerHTML += `<option value="${i}">${g.nama} — Mapel: ${g.mapel} (${g.tapel})</option>`;
+        });
+        select.value = indexGuruAktif;
+        const aktif = daftarGuru[indexGuruAktif];
+        if (aktif) {
+            document.getElementById('infoSimpan').innerText = `✓ Aktif: ${aktif.nama} | NIP/PegID: ${aktif.nip || '-'} | Mapel: ${aktif.mapel}`;
+        }
+    }
+
+    function simpanGuruBaru() {
+        const nama = document.getElementById('reg_nama').value.trim();
+        const nip = document.getElementById('reg_nip').value.trim();
+        const mapel = document.getElementById('reg_mapel').value.trim();
+        const tapel = document.getElementById('reg_tapel').value.trim() || '2026/2027';
+
+        if (!nama || !mapel) return alert('Nama Guru dan Mata Pelajaran wajib diisi!');
+
+        daftarGuru.push({ nama, nip, mapel, tapel });
+        localStorage.setItem('daftar_guru_nh', JSON.stringify(daftarGuru));
+        
+        indexGuruAktif = daftarGuru.length - 1;
+        localStorage.setItem('guru_aktif_nh', indexGuruAktif);
+
+        // Bersihkan & tutup form
+        document.getElementById('reg_nama').value = '';
+        document.getElementById('reg_nip').value = '';
+        document.getElementById('reg_mapel').value = '';
+        document.getElementById('reg_tapel').value = '';
+        bukaFormDaftarGuru();
+        segarkanDaftarGuru();
+        alert(`Selamat datang, ${nama}! Profil Anda berhasil didaftarkan.`);
+    }
+
+    function gantiGuruAktif() {
+        indexGuruAktif = document.getElementById('pilih_guru_aktif').value;
+        localStorage.setItem('guru_aktif_nh', indexGuruAktif);
+        segarkanDaftarGuru();
+        // Memperbarui tabel jika menu sudah terisi nanti
+        if (typeof renderJurnal === 'function') renderJurnal();
+        if (typeof renderNilai === 'function') renderNilai();
+    }
+
+    function hapusGuruTerpilih() {
+        if (daftarGuru.length === 0) return;
+        const aktif = daftarGuru[indexGuruAktif];
+        if (confirm(`Yakin ingin menghapus profil guru "${aktif.nama}" dari daftar?`)) {
+            daftarGuru.splice(indexGuruAktif, 1);
+            localStorage.setItem('daftar_guru_nh', JSON.stringify(daftarGuru));
+            indexGuruAktif = 0;
+            localStorage.setItem('guru_aktif_nh', 0);
+            segarkanDaftarGuru();
+        }
+    }
+
 
     // 3. Kelola Daftar Kelas
     let daftarKelas = JSON.parse(localStorage.getItem('kelas_guru_nh')) || ['VII A', 'VII B', 'VIII A', 'VIII B', 'IX A', 'IX B'];
@@ -166,7 +246,9 @@
             document.getElementById('id_mapel').value = id.mapel || '';
             document.getElementById('id_tapel').value = id.tapel || '';
         }
+        segarkanDaftarGuru();
         segarkanDropdownKelas();
+        
     };
 </script>
 
