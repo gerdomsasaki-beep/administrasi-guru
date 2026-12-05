@@ -448,7 +448,7 @@
 
     function hapusKelasTerpilih() {
         if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
-        const kelasDipilih = document.getElementById('j_kelas').value;
+        const kelasDipilih = ddaftarKelas.pop();
         
         if (confirm(`Yakin ingin menghapus Kelas ${kelasDipilih} dari daftar?`)) {
             daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
