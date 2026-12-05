@@ -137,8 +137,15 @@
                 <button type="button" class="btn-login-submit" onclick="prosesLogin()">Login</button>
 
                 <div class="link-daftar">
-                    Belum punya akun? <span onclick="tampilFormDaftar(true)">Daftar</span>
+                    Belum punya akun? 
+                    <a href="javascript:void(0)" 
+                        onclick="tampilFormDaftar(true)" 
+                        style="color: #047857; 
+                        font-weight: 700; 
+                        text-decoration: underline; 
+                        cursor: pointer;">Daftar</a>
                 </div>
+
             </div>
 
             <!-- FORM PENDAFTARAN GURU BARU -->
@@ -435,6 +442,29 @@
         segarkanDropdownKelas();
         
     };
+
+        function tampilFormDaftar(isDaftar) {
+        const boxMasuk = document.getElementById('form_masuk_box');
+        const boxDaftar = document.getElementById('form_daftar_box');
+        
+        if (isDaftar) {
+            boxMasuk.style.display = 'none';
+            boxDaftar.style.display = 'block';
+        } else {
+            boxMasuk.style.display = 'block';
+            boxDaftar.style.display = 'none';
+        }
+    }
+
+
+
+
+
+
+
+
+
+    
 </script>
 
 </body>
