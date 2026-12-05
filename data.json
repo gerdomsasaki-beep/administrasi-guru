@@ -1,0 +1,25 @@
+{
+  "madrasah": "MTS. NURUL HUDA NW GONDANG",
+  "tahun_ajaran": "2026/2027",
+  "mata_pelajaran": [
+    "Al-Qur'an Hadis",
+    "Akidah Akhlak",
+    "Fikih",
+    "Sejarah Kebudayaan Islam (SKI)",
+    "Bahasa Arab",
+    "Pendidikan Pancasila",
+    "Bahasa Indonesia",
+    "Matematika",
+    "Ilmu Pengetahuan Alam (IPA)",
+    "Ilmu Pengetahuan Sosial (IPS)",
+    "Bahasa Inggris",
+    "PJOK",
+    "Informatika",
+    "Seni Budaya / Prakarya",
+    "Ke-NW-an",
+    "Bahasa Daerah (Sasak)",
+    "Tahfidz Al-Qur'an",
+    "Bimbingan Konseling (BK)"
+  ],
+  "kelas_default": ["VII A", "VII B", "VIII A", "VIII B", "IX A", "IX B"]
+}
