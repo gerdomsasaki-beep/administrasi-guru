@@ -180,12 +180,11 @@
         </div>
         
                <!-- Kelola Daftar Kelas Mandiri -->
+                <!-- Kelola Daftar Kelas Mandiri -->
         <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 2; min-width: 160px;">
-            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah</button>
-            
-            <select id="j_kelas" style="flex: 1; min-width: 130px; padding: 8px; border-radius: 5px; border: 1px solid #99f6e4;"></select>
-            <button type="button" class="btn btn-delete" onclick="hapusKelasTerpilih()" style="padding: 8px 12px; font-size: 0.85rem;">Hapus Terpilih</button>
+            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 1; min-width: 180px;">
+            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah Kelas</button>
+            <button type="button" class="btn btn-delete" onclick="hapusKelasTerpilih()" style="padding: 8px 12px; font-size: 0.85rem;">Hapus Kelas Terpilih</button>
         </div>
 
         <div class="status-simpan" id="infoSimpan">*Data kelas sudah tersimpan</div>
@@ -435,7 +434,7 @@
         // --- KELOLA DAFTAR KELAS MANDIRI ---
     let daftarKelas = JSON.parse(localStorage.getItem('kelas_guru_nh')) || ['VII A', 'VII B', 'VIII A', 'VIII B', 'IX A', 'IX B'];
 
-    function perbaruiDropdownKelas() {
+        function perbaruiDropdownKelas() {
         const semuaSelect = [document.getElementById('j_kelas'), document.getElementById('n_kelas')];
         semuaSelect.forEach(select => {
             if (select) {
@@ -446,6 +445,19 @@
             }
         });
     }
+
+    function hapusKelasTerpilih() {
+        if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
+        const kelasDipilih = document.getElementById('j_kelas').value;
+        
+        if (confirm(`Yakin ingin menghapus Kelas ${kelasDipilih} dari daftar?`)) {
+            daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
+            localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
+            perbaruiDropdownKelas();
+            alert(`Kelas ${kelasDipilih} berhasil dihapus.`);
+        }
+    }
+
 
     function tambahKelasMandiri() {
         const input = document.getElementById('input_kelas_baru');
