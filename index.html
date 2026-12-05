@@ -178,6 +178,14 @@
             <input type="text" id="id_mapel" placeholder="Mata Pelajaran" oninput="simpanIdentitas()">
             <input type="text" id="id_tapel" placeholder="Tahun Ajaran (cth: 2026/2027)" oninput="simpanIdentitas()">
         </div>
+        
+        <!-- Kelola Daftar Kelas Mandiri -->
+        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C / IX Tahfidz)" style="flex: 1; min-width: 200px;">
+            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah Kelas</button>
+            <button type="button" class="btn btn-delete" onclick="hapusKelasTerakhir()" title="Hapus kelas terakhir">Hapus Kelas Terakhir</button>
+        </div>
+
         <div class="status-simpan" id="infoSimpan">*Data identitas otomatis tersimpan di browser</div>
     </section>
 
@@ -205,13 +213,13 @@
                     <div class="form-group">
                         <label>Kelas</label>
                         <select id="j_kelas" required>
-                            <option value="VII A">Kelas VII</option>
+                            <option value="VII">Kelas VII</option>
                             <option value="VII A">Kelas VII A</option>
                             <option value="VII B">Kelas VII B</option>
-                            <option value="VII A">Kelas VIII</option>
+                            <option value="VIII">Kelas VIII</option>
                             <option value="VIII A">Kelas VIII A</option>
                             <option value="VIII B">Kelas VIII B</option>
-                            <option value="VII A">Kelas IX</option>
+                            <option value="IX">Kelas IX</option>
                             <option value="IX A">Kelas IX A</option>
                             <option value="IX B">Kelas IX B</option>
                         </select>
@@ -422,6 +430,43 @@
         a.click();
     }
 
+        // --- KELOLA DAFTAR KELAS MANDIRI ---
+    let daftarKelas = JSON.parse(localStorage.getItem('kelas_guru_nh')) || ['VII A', 'VII B', 'VIII A', 'VIII B', 'IX A', 'IX B'];
+
+    function perbaruiDropdownKelas() {
+        const semuaSelect = [document.getElementById('j_kelas'), document.getElementById('n_kelas')];
+        semuaSelect.forEach(select => {
+            if (select) {
+                select.innerHTML = '';
+                daftarKelas.forEach(kls => {
+                    select.innerHTML += `<option value="${kls}">Kelas ${kls}</option>`;
+                });
+            }
+        });
+    }
+
+    function tambahKelasMandiri() {
+        const input = document.getElementById('input_kelas_baru');
+        const namaKelas = input.value.trim().toUpperCase();
+        if (!namaKelas) return alert('Ketik nama kelas terlebih dahulu!');
+        if (daftarKelas.includes(namaKelas)) return alert('Kelas tersebut sudah ada di daftar.');
+
+        daftarKelas.push(namaKelas);
+        localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
+        input.value = '';
+        perbaruiDropdownKelas();
+        alert(`Kelas ${namaKelas} berhasil ditambahkan ke semua menu!`);
+    }
+
+    function hapusKelasTerakhir() {
+        if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
+        const terhapus = daftarKelas.pop();
+        localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
+        perbaruiDropdownKelas();
+        alert(`Kelas ${terhapus} telah dihapus.`);
+    }
+
+
 
     window.onload = function() {
         const tersimpan = JSON.parse(localStorage.getItem('identitas_guru_nh'));
@@ -432,11 +477,12 @@
             document.getElementById('id_tapel').value = tersimpan.tapel || '';
         }
         
-        renderJurnal();
+                renderJurnal();
         renderNilai();
+        perbaruiDropdownKelas();
     };
-
 </script>
+
 
 
 </body>
