@@ -52,12 +52,150 @@
         tr:nth-child(even) { background-color: #f0fdf4; }
         .placeholder { text-align: center; padding: 40px 20px; border: 2px dashed #6ee7b7; border-radius: 8px; color: #047857; background-color: #f0fdf4; }
         footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background-color: #d1fae5; border-top: 1px solid #6ee7b7; font-weight: 500; }
-    </style>
+    
+               /* --- GAYA HALAMAN LOGIN --- */
+        .login-wrapper { display: flex; min-height: 520px; background: #ffffff; }
+        .login-kiri { flex: 1; background: linear-gradient(rgba(6, 78, 59, 0.85), rgba(4, 120, 87, 0.9)), url('https://unsplash.com') center/cover; color: #fff; padding: 35px 30px; display: flex; flex-direction: column; justify-content: center; }
+        .login-box-info { background: rgba(4, 120, 87, 0.65); padding: 25px; border-radius: 8px; border-left: 4px solid #f59e0b; backdrop-filter: blur(3px); }
+        .login-box-info h2 { color: #ffffff; border: none; font-size: 1.35rem; margin-bottom: 10px; padding: 0; line-height: 1.4; }
+        .login-box-info p { font-size: 0.88rem; line-height: 1.6; color: #ecfdf5; margin-bottom: 18px; }
+        .badge-tahun { display: inline-block; padding: 6px 16px; border: 1.5px solid #ffffff; border-radius: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+
+        .login-kanan { flex: 1.3; padding: 35px 40px; display: flex; flex-direction: column; justify-content: center; background: #ffffff; }
+        .login-judul { text-align: center; font-size: 1.3rem; font-weight: 700; color: #1e293b; margin-bottom: 25px; }
+        .input-icon-wrap { position: relative; display: flex; align-items: center; }
+        .input-icon-wrap input { width: 100%; padding-left: 34px; padding-right: 34px; height: 40px; }
+        .icon-kiri { position: absolute; left: 10px; color: #64748b; font-size: 0.95rem; }
+        .icon-kanan { position: absolute; right: 10px; color: #64748b; cursor: pointer; font-size: 0.9rem; user-select: none; }
+        .error-text { color: #dc2626; font-size: 0.78rem; margin-top: 4px; display: none; }
+        .login-opsi { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin: 12px 0 18px; color: #475569; }
+        .login-opsi a { color: #047857; text-decoration: none; font-weight: 600; }
+        .btn-login-submit { background-color: #059669; color: #fff; padding: 10px 26px; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+        .btn-login-submit:hover { background-color: #047857; }
+        .link-daftar { margin-top: 14px; font-size: 0.85rem; color: #475569; }
+        .link-daftar span { color: #047857; font-weight: 600; cursor: pointer; text-decoration: underline; }
+        .login-footer-sub { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 35px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+
+        @media (max-width: 720px) { .login-wrapper { flex-direction: column; } .login-kanan { padding: 25px 20px; } }
+ 
+        
+        
+        
+        
+        
+        
+        </style>
 
 </head>
 <body>
 
-<div class="container">
+<!-- HALAMAN LOGIN (MUNCUL PERTAMA KALI) -->
+<div class="container" id="halaman_login">
+    <div class="login-wrapper">
+        <!-- Kolom Kiri: Panel Informasi Hijau -->
+        <div class="login-kiri">
+            <div class="login-box-info">
+                <h2>Administrasi Guru Digital<br>MTs. Nurul Huda NW Gondang</h2>
+                <p>Dikembangkan secara profesional, transparan, dan akuntabel dalam rangka kelancaran administrasi pembelajaran serta peningkatan mutu pendidikan madrasah.</p>
+                <span class="badge-tahun">TAHUN AJARAN 2026/2027</span>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Login & Daftar -->
+        <div class="login-kanan">
+            <!-- FORM LOGIN -->
+            <div id="form_masuk_box">
+                <div class="login-judul">Aplikasi Administrasi Guru Berbasis Elektronik</div>
+                
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> NIP / NUPTK atau Email</label>
+                    <div class="input-icon-wrap">
+                        <span class="icon-kiri">👤</span>
+                        <input type="text" id="login_user" placeholder="Masukkan NIP / NUPTK atau Email">
+                    </div>
+                    <div class="error-text" id="err_user">NIP/Email tidak boleh kosong!</div>
+                </div>
+
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> Password</label>
+                    <div class="input-icon-wrap">
+                        <span class="icon-kiri">🔒</span>
+                        <input type="password" id="login_pass" placeholder="Password">
+                        <span class="icon-kanan" onclick="togglePass('login_pass')">👁️</span>
+                    </div>
+                    <div class="error-text" id="err_pass">Password tidak boleh kosong!</div>
+                    <div class="error-text" id="err_pass_min">Password minimal 6 karakter</div>
+                </div>
+
+                <div class="login-opsi">
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; cursor:pointer; margin:0;">
+                        <input type="checkbox" id="remember_me"> Remember me
+                    </label>
+                    <a href="#" onclick="alert('Silakan hubungi Operator/Admin MTs. Nurul Huda NW Gondang untuk reset password.'); return false;">Lupa Password?</a>
+                </div>
+
+                <button type="button" class="btn-login-submit" onclick="prosesLogin()">Login</button>
+
+                <div class="link-daftar">
+                    Belum punya akun? <span onclick="tampilFormDaftar(true)">Daftar</span>
+                </div>
+            </div>
+
+            <!-- FORM PENDAFTARAN GURU BARU -->
+            <div id="form_daftar_box" style="display: none;">
+                <div class="login-judul">Pendaftaran Akun Guru Baru</div>
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> Nama Lengkap & Gelar</label>
+                    <input type="text" id="reg_nama_full" placeholder="Contoh: Ahmad Fauzi, S.Pd">
+                </div>
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> NIP / NUPTK atau Email (Untuk Login)</label>
+                    <input type="text" id="reg_user_login" placeholder="Masukkan NIP atau Email aktif">
+                </div>
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> Mata Pelajaran</label>
+                    <select id="reg_mapel_login">
+                        <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
+                        <option value="Akidah Akhlak">Akidah Akhlak</option>
+                        <option value="Fikih">Fikih</option>
+                        <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
+                        <option value="Bahasa Arab">Bahasa Arab</option>
+                        <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                        <option value="Matematika">Matematika</option>
+                        <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
+                        <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
+                        <option value="Bahasa Inggris">Bahasa Inggris</option>
+                        <option value="PJOK">PJOK</option>
+                        <option value="Informatika">Informatika</option>
+                        <option value="Seni Budaya / Prakarya">Seni Budaya / Prakarya</option>
+                        <option value="Ke-NW-an">Ke-NW-an</option>
+                        <option value="Bahasa Daerah (Sasak)">Bahasa Daerah (Sasak)</option>
+                        <option value="Tahfidz Al-Qur'an">Tahfidz Al-Qur'an</option>
+                        <option value="Bimbingan Konseling (BK)">Bimbingan Konseling (BK)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><span style="color:#dc2626;">*</span> Buat Password (Minimal 6 karakter)</label>
+                    <input type="password" id="reg_pass_baru" placeholder="Minimal 6 karakter">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button type="button" class="btn-login-submit" onclick="prosesDaftarGuru()">Daftar & Masuk</button>
+                    <button type="button" class="btn btn-delete" style="padding: 10px 18px;" onclick="tampilFormDaftar(false)">Kembali ke Login</button>
+                </div>
+            </div>
+
+            <div class="login-footer-sub">
+                <span>MTs. Nurul Huda NW Gondang</span>
+                <span>Kementerian Agama Republik Indonesia</span>
+            </div>
+        </div>
+    </div>
+    <footer>&copy; 2026 MTs. Nurul Huda NW Gondang All Rights Reserved.</footer>
+</div>
+
+    
+<div class="container" id="aplikasi_utama" style="display: none;">
     <!-- JUDUL APLIKASI -->
     <header>
         <h1>APLIKASI ADMINISTRASI GURU</h1>
@@ -281,6 +419,11 @@
 
     // 4. Muat Data Awal
     window.onload = function() {
+        
+        const sesi = JSON.parse(localStorage.getItem('sesi_aktif_nh'));
+        if (sesi) masukKeAplikasi(sesi);
+
+
         const id = JSON.parse(localStorage.getItem('identitas_guru_nh'));
         if (id) {
             document.getElementById('id_nama').value = id.nama || '';
