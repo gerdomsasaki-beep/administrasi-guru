@@ -4,325 +4,114 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APLIKASI ADMINISTRASI GURU | MTS. NURUL HUDA NW GONDANG</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #ecfdf5; padding: 15px; color: #064e3b; }
+        .container { max-width: 950px; margin: 0 auto; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 10px rgba(6, 78, 59, 0.12); overflow: hidden; border: 1px solid #a7f3d0; }
+        
+        /* Header Hijau Madrasah & Aksen Emas */
+        header { background: linear-gradient(135deg, #047857, #064e3b); color: #ffffff; padding: 22px 20px; text-align: center; border-bottom: 4px solid #f59e0b; }
+        header h1 { font-size: 1.45rem; margin-bottom: 4px; letter-spacing: 0.5px; }
+        header p { font-size: 0.95rem; color: #fde68a; font-weight: 600; }
 
-        body {
-            background-color: #f8fafc;
-            padding: 15px;
-            color: #1e293b;
-        }
+        /* Identitas & Kelola Kelas */
+        .panel-atas { background-color: #d1fae5; padding: 15px 20px; border-bottom: 1px solid #6ee7b7; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+        .bar-kelas { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        input, select, textarea { padding: 8px 10px; border: 1px solid #34d399; border-radius: 5px; font-size: 0.85rem; background: #ffffff; color: #064e3b; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #047857; box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.2); }
+        .info-simpan { font-size: 0.75rem; color: #065f46; margin-top: 6px; text-align: right; font-style: italic; font-weight: 500; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-        }
+        /* Navigasi */
+        nav { display: flex; background-color: #a7f3d0; border-bottom: 1px solid #6ee7b7; overflow-x: auto; }
+        .nav-btn { flex: 1; padding: 12px 15px; border: none; background: none; cursor: pointer; font-weight: 600; color: #065f46; font-size: 0.9rem; white-space: nowrap; transition: 0.2s; }
+        .nav-btn:hover { background-color: #6ee7b7; }
+        .nav-btn.active { background-color: #ffffff; color: #047857; border-top: 3px solid #047857; }
 
-        /* Header Nama Aplikasi */
-        header {
-            background: linear-gradient(135deg, #0f766e, #115e59);
-            color: white;
-            padding: 25px 20px;
-            text-align: center;
-            border-bottom: 4px solid #eab308;
-        }
-
-        header h1 {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            font-size: 1rem;
-            opacity: 0.95;
-            font-weight: 500;
-        }
-
-        /* Panel Identitas Guru */
-        .identitas-box {
-            background-color: #f0fdfa;
-            padding: 15px 20px;
-            border-bottom: 1px solid #cbd5e1;
-        }
-
-        .identitas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 10px;
-        }
-
-        .identitas-box input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #99f6e4;
-            border-radius: 5px;
-            font-size: 0.85rem;
-            background: #ffffff;
-        }
-
-        .identitas-box input:focus {
-            outline: none;
-            border-color: #0f766e;
-        }
-
-        .status-simpan {
-            font-size: 0.75rem;
-            color: #0f766e;
-            margin-top: 6px;
-            text-align: right;
-            font-style: italic;
-        }
-
-        /* Menu Navigasi */
-        nav {
-            display: flex;
-            background-color: #e2e8f0;
-            border-bottom: 1px solid #cbd5e1;
-            overflow-x: auto;
-        }
-
-        .nav-btn {
-            flex: 1;
-            padding: 12px 15px;
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-weight: 600;
-            color: #475569;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .nav-btn:hover {
-            background-color: #cbd5e1;
-        }
-
-        .nav-btn.active {
-            background-color: #ffffff;
-            color: #0f766e;
-            border-top: 3px solid #0f766e;
-        }
-
-        /* Area Konten */
-        main {
-            padding: 30px 20px;
-            min-height: 250px;
-        }
-
-        .halaman {
-            display: none;
-        }
-
-        .halaman.active {
-            display: block;
-        }
-
-                h2 { font-size: 1.15rem; color: #115e59; margin-bottom: 15px; border-bottom: 2px solid #f0fdfa; padding-bottom: 5px; }
+        /* Konten & Form */
+        main { padding: 20px; min-height: 280px; }
+        .halaman { display: none; }
+        .halaman.active { display: block; }
+        h2 { font-size: 1.1rem; color: #047857; margin-bottom: 15px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
         .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
-        label { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
-        input, select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; }
-        .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: white; }
-        .btn-primary { background-color: #0f766e; }
-        .btn-export { background-color: #2563eb; margin-bottom: 10px; }
-        .btn-delete { background-color: #ef4444; padding: 4px 8px; font-size: 0.75rem; }
-        .table-responsive { overflow-x: auto; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+        label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #065f46; }
+        
+        /* Tombol & Tabel */
+        .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: #ffffff; transition: 0.2s; }
+        .btn-primary { background-color: #059669; }
+        .btn-primary:hover { background-color: #047857; }
+        .btn-export { background-color: #d97706; margin-bottom: 10px; }
+        .btn-export:hover { background-color: #b45309; }
+        .btn-delete { background-color: #dc2626; padding: 6px 10px; font-size: 0.8rem; }
+        .btn-delete:hover { background-color: #b91c1c; }
+        .table-responsive { overflow-x: auto; margin-top: 20px; border-top: 1px solid #a7f3d0; padding-top: 15px; }
         table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        th, td { padding: 8px 10px; border: 1px solid #cbd5e1; text-align: left; }
-        th { background-color: #f0fdfa; color: #115e59; }
-
-
-        .placeholder-box {
-            text-align: center;
-            padding: 40px 20px;
-            border: 2px dashed #cbd5e1;
-            border-radius: 8px;
-            color: #64748b;
-        }
-
-        footer {
-            text-align: center;
-            padding: 12px;
-            font-size: 0.8rem;
-            color: #64748b;
-            background-color: #f1f5f9;
-            border-top: 1px solid #cbd5e1;
-        }
+        th, td { padding: 8px 10px; border: 1px solid #a7f3d0; text-align: left; }
+        th { background-color: #d1fae5; color: #064e3b; }
+        tr:nth-child(even) { background-color: #f0fdf4; }
+        .placeholder { text-align: center; padding: 40px 20px; border: 2px dashed #6ee7b7; border-radius: 8px; color: #047857; background-color: #f0fdf4; }
+        footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background-color: #d1fae5; border-top: 1px solid #6ee7b7; font-weight: 500; }
     </style>
+
 </head>
 <body>
 
 <div class="container">
-    <!-- 1. NAMA APLIKASI -->
+    <!-- JUDUL APLIKASI -->
     <header>
         <h1>APLIKASI ADMINISTRASI GURU</h1>
         <p>MTS. NURUL HUDA NW GONDANG</p>
     </header>
 
-    <!-- 2. IDENTITAS GURU (OTOMATIS TERSIMPAN) -->
-    <section class="identitas-box">
-        <div class="identitas-grid">
+    <!-- IDENTITAS GURU & KELOLA KELAS -->
+    <section class="panel-atas">
+        <div class="grid-4">
             <input type="text" id="id_nama" placeholder="Nama Guru & Gelar" oninput="simpanIdentitas()">
             <input type="text" id="id_nip" placeholder="NIP / NUPTK / PegID" oninput="simpanIdentitas()">
             <input type="text" id="id_mapel" placeholder="Mata Pelajaran" oninput="simpanIdentitas()">
-            <input type="text" id="id_tapel" placeholder="Tahun Ajaran (cth: 2026/2027)" oninput="simpanIdentitas()">
+            <input type="text" id="id_tapel" placeholder="Tahun Ajaran (2026/2027)" oninput="simpanIdentitas()">
         </div>
-        
-               <!-- Kelola Daftar Kelas Mandiri -->
-                <!-- Kelola Daftar Kelas Mandiri -->
-        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <div class="bar-kelas">
             <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII C)" style="flex: 1; min-width: 180px;">
-            <button type="button" class="btn btn-primary" onclick="tambahKelasMandiri()">+ Tambah Kelas</button>
-            <button type="button" class="btn btn-delete" onclick="hapusKelasTerpilih()" style="padding: 8px 12px; font-size: 0.85rem;">Hapus Kelas Terpilih</button>
+            <button type="button" class="btn btn-primary" onclick="tambahKelas()">+ Tambah Kelas</button>
         </div>
-
-        <div class="status-simpan" id="infoSimpan">*Data kelas sudah tersimpan</div>
+        <div class="info-simpan" id="infoSimpan">*Identitas & daftar kelas tersimpan otomatis</div>
     </section>
 
-    <!-- 3. MENU NAVIGASI -->
+    <!-- MENU NAVIGASI -->
     <nav>
-        <button class="nav-btn active" onclick="pindahMenu('menu-jurnal', this)">📖 Jurnal Mengajar</button>
-        <button class="nav-btn" onclick="pindahMenu('menu-nilai', this)">📊 Daftar Nilai</button>
-        <button class="nav-btn" onclick="pindahMenu('menu-absen', this)">✅ Presensi Siswa</button>
+        <button class="nav-btn active" onclick="bukaMenu('menu-jurnal', this)">📖 Jurnal Mengajar</button>
+        <button class="nav-btn" onclick="bukaMenu('menu-nilai', this)">📊 Daftar Nilai</button>
+        <button class="nav-btn" onclick="bukaMenu('menu-absen', this)">✅ Presensi Siswa</button>
     </nav>
 
-    <!-- 4. AREA KONTEN PER MENU -->
+    <!-- AREA KONTEN -->
     <main>
-               <div id="menu-jurnal" class="halaman active">
-            <h2>Input Jurnal Mengajar Harian</h2>
-            <form id="formJurnal" onsubmit="tambahJurnal(event)">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Tanggal</label>
-                        <input type="date" id="j_tanggal" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Jam Ke-</label>
-                        <input type="text" id="j_jam" placeholder="Contoh: 1 - 2" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Kelas</label>
-                        <select id="j_kelas" required>
-                            <option value="VII">Kelas VII</option>
-                            <option value="VII A">Kelas VII A</option>
-                            <option value="VII B">Kelas VII B</option>
-                            <option value="VIII">Kelas VIII</option>
-                            <option value="VIII A">Kelas VIII A</option>
-                            <option value="VIII B">Kelas VIII B</option>
-                            <option value="IX">Kelas IX</option>
-                            <option value="IX A">Kelas IX A</option>
-                            <option value="IX B">Kelas IX B</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Materi Pokok / Kegiatan</label>
-                    <textarea id="j_materi" rows="2" placeholder="Ringkasan materi..." required></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Catatan / Kendala (Opsional)</label>
-                    <input type="text" id="j_catatan" placeholder="Contoh: Siswa aktif">
-                </div>
-                <button type="submit" class="btn btn-primary">+ Simpan Jurnal</button>
-            </form>
-
-            <div class="table-responsive">
-                <button class="btn btn-export" onclick="exportJurnalCSV()">📥 Unduh Excel (CSV)</button>
-                <table id="tabelJurnal">
-                    <thead>
-                        <tr>
-                            <th>No</th><th>Tanggal</th><th>Jam</th><th>Kelas</th><th>Materi</th><th>Catatan</th><th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+        <div id="menu-jurnal" class="halaman active">
+            <div class="placeholder">Siap diisi Menu Jurnal Mengajar (Tahap 2)</div>
         </div>
-
-
-                <div id="menu-nilai" class="halaman">
-            <h2>Input Daftar Nilai Siswa</h2>
-            <form id="formNilai" onsubmit="tambahNilai(event)">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Nama Siswa</label>
-                        <input type="text" id="n_siswa" placeholder="Nama lengkap siswa" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Kelas</label>
-                        <select id="n_kelas" required>
-                            <option value="VII">VII</option>
-                            <option value="VII A">VII A</option>
-                            <option value="VII B">VII B</option>
-                            <option value="VIII">VIII</option>
-                            <option value="VIII A">VIII A</option>
-                            <option value="VIII B">VIII B</option>
-                            <option value="IX">IX</option>
-                            <option value="IX A">IX A</option>
-                            <option value="IX B">IX B</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Nilai Tugas (0-100)</label>
-                        <input type="number" id="n_tugas" min="0" max="100" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Nilai Ulangan/Ujian (0-100)</label>
-                        <input type="number" id="n_ujian" min="0" max="100" required>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary">+ Simpan Nilai</button>
-            </form>
-
-            <div class="table-responsive">
-                <button class="btn btn-export" onclick="exportNilaiCSV()">📥 Unduh Daftar Nilai (Excel/CSV)</button>
-                <table id="tabelNilai">
-                    <thead>
-                        <tr>
-                            <th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Tugas</th><th>Ujian</th><th>Rata-rata</th><th>Predikat</th><th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+        <div id="menu-nilai" class="halaman">
+            <div class="placeholder">Siap diisi Menu Daftar Nilai (Tahap 3)</div>
         </div>
-
-
         <div id="menu-absen" class="halaman">
-            <div class="placeholder-box">
-                <h3>Halaman Presensi Siswa</h3>
-                <p>Formulir kehadiran siswa akan kita pasang di tahap berikutnya.</p>
-            </div>
+            <div class="placeholder">Siap diisi Menu Presensi Siswa (Tahap 4)</div>
         </div>
     </main>
 
-    <footer>
-        &copy; 2026 MTs. Nurul Huda NW Gondang
-    </footer>
+    <footer>&copy; 2026 MTs. Nurul Huda NW Gondang</footer>
 </div>
 
 <script>
-    // Fungsi berpindah antar tab menu
-    function pindahMenu(idHalaman, tombol) {
+    // 1. Navigasi Menu
+    function bukaMenu(idMenu, tombol) {
         document.querySelectorAll('.halaman').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-        
-        document.getElementById(idHalaman).classList.add('active');
+        document.getElementById(idMenu).classList.add('active');
         tombol.classList.add('active');
     }
 
-    // Fungsi menyimpan identitas guru otomatis
+    // 2. Identitas Guru
     function simpanIdentitas() {
         const data = {
             nama: document.getElementById('id_nama').value,
@@ -331,174 +120,55 @@
             tapel: document.getElementById('id_tapel').value
         };
         localStorage.setItem('identitas_guru_nh', JSON.stringify(data));
-        document.getElementById('infoSimpan').innerText = "✓ Identitas tersimpan otomatis";
+        document.getElementById('infoSimpan').innerText = "✓ Tersimpan otomatis";
     }
 
-    // Memuat ulang identitas saat aplikasi dibuka kembali
-        let dataJurnal = JSON.parse(localStorage.getItem('jurnal_guru_nh')) || [];
-
-    function renderJurnal() {
-        const tbody = document.querySelector('#tabelJurnal tbody');
-        tbody.innerHTML = dataJurnal.length ? '' : '<tr><td colspan="7" style="text-align:center;">Belum ada data jurnal.</td></tr>';
-        dataJurnal.forEach((item, i) => {
-            tbody.innerHTML += `<tr>
-                <td>${i + 1}</td><td>${item.tanggal}</td><td>${item.jam}</td><td>${item.kelas}</td>
-                <td>${item.materi}</td><td>${item.catatan || '-'}</td>
-                <td><button class="btn btn-delete" onclick="hapusJurnal(${i})">Hapus</button></td>
-            </tr>`;
-        });
-    }
-
-    function tambahJurnal(e) {
-        e.preventDefault();
-        dataJurnal.push({
-            tanggal: document.getElementById('j_tanggal').value,
-            jam: document.getElementById('j_jam').value,
-            kelas: document.getElementById('j_kelas').value,
-            materi: document.getElementById('j_materi').value,
-            catatan: document.getElementById('j_catatan').value
-        });
-        localStorage.setItem('jurnal_guru_nh', JSON.stringify(dataJurnal));
-        document.getElementById('formJurnal').reset();
-        renderJurnal();
-    }
-
-    function hapusJurnal(i) {
-        if (confirm('Hapus data ini?')) {
-            dataJurnal.splice(i, 1);
-            localStorage.setItem('jurnal_guru_nh', JSON.stringify(dataJurnal));
-            renderJurnal();
-        }
-    }
-
-    function exportJurnalCSV() {
-        if (!dataJurnal.length) return alert('Data masih kosong.');
-        let csv = ['No,Tanggal,Jam,Kelas,Materi,Catatan'];
-        dataJurnal.forEach((d, i) => csv.push(`${i+1},"${d.tanggal}","${d.jam}","${d.kelas}","${d.materi}","${d.catatan || '-'}"`));
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
-        a.download = 'Jurnal_MTs_Nurul_Huda_NW_Gondang.csv';
-        a.click();
-    }
-
-        let dataNilai = JSON.parse(localStorage.getItem('nilai_guru_nh')) || [];
-
-    function renderNilai() {
-        const tbody = document.querySelector('#tabelNilai tbody');
-        tbody.innerHTML = dataNilai.length ? '' : '<tr><td colspan="8" style="text-align:center;">Belum ada data nilai.</td></tr>';
-        dataNilai.forEach((item, i) => {
-            const rata = ((parseFloat(item.tugas) + parseFloat(item.ujian)) / 2).toFixed(1);
-            let pred = rata >= 90 ? 'A (Sangat Baik)' : rata >= 80 ? 'B (Baik)' : rata >= 70 ? 'C (Cukup)' : 'D (Perlu Bimbingan)';
-            tbody.innerHTML += `<tr>
-                <td>${i + 1}</td><td>${item.siswa}</td><td>${item.kelas}</td><td>${item.tugas}</td><td>${item.ujian}</td>
-                <td><strong>${rata}</strong></td><td>${pred}</td>
-                <td><button class="btn btn-delete" onclick="hapusNilai(${i})">Hapus</button></td>
-            </tr>`;
-        });
-    }
-
-    function tambahNilai(e) {
-        e.preventDefault();
-        dataNilai.push({
-            siswa: document.getElementById('n_siswa').value,
-            kelas: document.getElementById('n_kelas').value,
-            tugas: document.getElementById('n_tugas').value,
-            ujian: document.getElementById('n_ujian').value
-        });
-        localStorage.setItem('nilai_guru_nh', JSON.stringify(dataNilai));
-        document.getElementById('formNilai').reset();
-        renderNilai();
-    }
-
-    function hapusNilai(i) {
-        if (confirm('Hapus nilai siswa ini?')) {
-            dataNilai.splice(i, 1);
-            localStorage.setItem('nilai_guru_nh', JSON.stringify(dataNilai));
-            renderNilai();
-        }
-    }
-
-    function exportNilaiCSV() {
-        if (!dataNilai.length) return alert('Data nilai masih kosong.');
-        let csv = ['No,Nama Siswa,Kelas,Tugas,Ujian,Rata-rata'];
-        dataNilai.forEach((d, i) => {
-            const rata = ((parseFloat(d.tugas) + parseFloat(d.ujian)) / 2).toFixed(1);
-            csv.push(`${i+1},"${d.siswa}","${d.kelas}",${d.tugas},${d.ujian},${rata}`);
-        });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
-        a.download = 'Daftar_Nilai_MTs_Nurul_Huda_NW_Gondang.csv';
-        a.click();
-    }
-
-        // --- KELOLA DAFTAR KELAS MANDIRI ---
+    // 3. Kelola Daftar Kelas
     let daftarKelas = JSON.parse(localStorage.getItem('kelas_guru_nh')) || ['VII A', 'VII B', 'VIII A', 'VIII B', 'IX A', 'IX B'];
 
-        function perbaruiDropdownKelas() {
-        const semuaSelect = [document.getElementById('j_kelas'), document.getElementById('n_kelas')];
-        semuaSelect.forEach(select => {
-            if (select) {
-                select.innerHTML = '';
-                daftarKelas.forEach(kls => {
-                    select.innerHTML += `<option value="${kls}">Kelas ${kls}</option>`;
-                });
-            }
+    function segarkanDropdownKelas() {
+        document.querySelectorAll('.pilih-kelas').forEach(select => {
+            select.innerHTML = '';
+            daftarKelas.forEach(kls => {
+                select.innerHTML += `<option value="${kls}">Kelas ${kls}</option>`;
+            });
         });
     }
 
-    function hapusKelasTerpilih() {
-        if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
-        const kelasDipilih = ddaftarKelas.pop();
-        
-        if (confirm(`Yakin ingin menghapus Kelas ${kelasDipilih} dari daftar?`)) {
-            daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
-            localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
-            perbaruiDropdownKelas();
-            alert(`Kelas ${kelasDipilih} berhasil dihapus.`);
-        }
-    }
-
-
-    function tambahKelasMandiri() {
+    function tambahKelas() {
         const input = document.getElementById('input_kelas_baru');
-        const namaKelas = input.value.trim().toUpperCase();
-        if (!namaKelas) return alert('Ketik nama kelas terlebih dahulu!');
-        if (daftarKelas.includes(namaKelas)) return alert('Kelas tersebut sudah ada di daftar.');
-
-        daftarKelas.push(namaKelas);
+        const nama = input.value.trim().toUpperCase();
+        if (!nama) return alert('Ketik nama kelas terlebih dahulu!');
+        if (daftarKelas.includes(nama)) return alert('Kelas tersebut sudah ada.');
+        daftarKelas.push(nama);
         localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
         input.value = '';
-        perbaruiDropdownKelas();
-        alert(`Kelas ${namaKelas} berhasil ditambahkan ke semua menu!`);
+        segarkanDropdownKelas();
+        alert(`Kelas ${nama} berhasil ditambahkan!`);
     }
 
-    function hapusKelasTerakhir() {
+    function hapusKelasAktif(idSelect) {
         if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
-        const terhapus = daftarKelas.pop();
-        localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
-        perbaruiDropdownKelas();
-        alert(`Kelas ${terhapus} telah dihapus.`);
+        const kelasDipilih = document.getElementById(idSelect).value;
+        if (confirm(`Hapus Kelas ${kelasDipilih} dari daftar?`)) {
+            daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
+            localStorage.setItem('kelas_guru_nh', JSON.stringify(daftarKelas));
+            segarkanDropdownKelas();
+        }
     }
 
-
-
+    // 4. Muat Data Awal
     window.onload = function() {
-        const tersimpan = JSON.parse(localStorage.getItem('identitas_guru_nh'));
-        if (tersimpan) {
-            document.getElementById('id_nama').value = tersimpan.nama || '';
-            document.getElementById('id_nip').value = tersimpan.nip || '';
-            document.getElementById('id_mapel').value = tersimpan.mapel || '';
-            document.getElementById('id_tapel').value = tersimpan.tapel || '';
+        const id = JSON.parse(localStorage.getItem('identitas_guru_nh'));
+        if (id) {
+            document.getElementById('id_nama').value = id.nama || '';
+            document.getElementById('id_nip').value = id.nip || '';
+            document.getElementById('id_mapel').value = id.mapel || '';
+            document.getElementById('id_tapel').value = id.tapel || '';
         }
-        
-                renderJurnal();
-        renderNilai();
-        perbaruiDropdownKelas();
+        segarkanDropdownKelas();
     };
 </script>
 
-
-
 </body>
 </html>
-
