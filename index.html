@@ -84,6 +84,56 @@
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang All Rights Reserved.</footer>
 </div>
 
+
+<!-- 1B. LAYAR PILIH ROLE & TAHUN AJARAN (SEPERTI PORTAL E-RKAM) -->
+<div class="container" id="layar_role" style="display: none;">
+    <div style="padding: 40px 25px; background: #ffffff; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between;">
+        <!-- Header Logo & Nama Madrasah -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.8rem;">🕌</span>
+                <div>
+                    <div style="font-weight: 800; color: #064e3b; font-size: 1rem;">MTS. NURUL HUDA NW GONDANG</div>
+                    <div style="font-size: 0.78rem; color: #059669; font-weight: 600;">Sistem Informasi Administrasi Pembelajaran</div>
+                </div>
+            </div>
+            <div style="font-weight: 800; color: #047857; font-size: 1.1rem; letter-spacing: 0.5px;">e-ADM GURU</div>
+        </div>
+
+        <!-- Kotak Pilihan Role & Tahun di Tengah -->
+        <div style="max-width: 420px; width: 100%; margin: 30px auto;">
+            <h2 style="text-align: center; color: #1e293b; font-size: 1.25rem; margin-bottom: 24px;">Aplikasi Administrasi Guru Berbasis Elektronik</h2>
+            
+            <div class="grup">
+                <label><span class="bintang">*</span> Role</label>
+                <select id="pilih_role_masuk">
+                    <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                    <option value="Wali Kelas">Wali Kelas</option>
+                    <option value="Kepala Madrasah / Admin">Kepala Madrasah / Admin</option>
+                </select>
+            </div>
+
+            <div class="grup">
+                <label><span class="bintang">*</span> Tahun Ajaran</label>
+                <select id="pilih_tahun_masuk"></select>
+            </div>
+
+            <button type="button" class="btn-hijau" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="konfirmasiRoleMasuk()">Masuk</button>
+            <div style="text-align: center; margin-top: 12px;">
+                <a href="javascript:void(0)" onclick="aksiLogout()" style="font-size: 0.82rem; color: #dc2626; text-decoration: none;">← Kembali / Ganti Akun</a>
+            </div>
+        </div>
+
+        <!-- Sub Footer -->
+        <div class="sub-footer" style="margin-top: 10px;">
+            <span>MTs. Nurul Huda NW Gondang</span>
+            <span>Kementerian Agama Republik Indonesia</span>
+        </div>
+    </div>
+    <footer>&copy; 2026 MTs. Nurul Huda NW Gondang All Rights Reserved.</footer>
+</div>
+
+    
 <!-- 2. TAMPILAN DASBOR SETELAH BERHASIL LOGIN -->
 <div class="container" id="layar_aplikasi" style="display: none;">
     <header>
