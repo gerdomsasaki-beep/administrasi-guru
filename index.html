@@ -141,9 +141,51 @@
     </nav>
 
     <!-- Area Konten Per Menu -->
+        <!-- TAB 1: JURNAL MENGAJAR -->
     <div id="tab_jurnal" class="tab-isi active">
-        <p style="text-align:center; color:#047857; padding:30px;">Area Jurnal Mengajar (Siap diisi di Tahap B)</p>
+        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Input Jurnal Mengajar Harian</h3>
+        <form id="form_jurnal" onsubmit="simpanJurnal(event)">
+            <div class="form-grid">
+                <div class="grup">
+                    <label>Tanggal</label>
+                    <input type="date" id="j_tanggal" required>
+                </div>
+                <div class="grup">
+                    <label>Jam Pelajaran Ke-</label>
+                    <input type="text" id="j_jam" placeholder="Contoh: 1 - 2" required>
+                </div>
+                <div class="grup">
+                    <label>Kelas</label>
+                    <div style="display: flex; gap: 6px;">
+                        <select id="j_kelas" class="pilih-kelas" required></select>
+                        <button type="button" class="btn-merah" style="padding: 8px 10px; font-size: 0.78rem;" onclick="hapusKelasTerpilih('j_kelas')" title="Hapus kelas yang terpilih">Hapus</button>
+                    </div>
+                </div>
+            </div>
+            <div class="grup">
+                <label>Materi Pokok / Kegiatan Pembelajaran</label>
+                <textarea id="j_materi" rows="2" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:5px;" placeholder="Tuliskan ringkasan materi atau kegiatan belajar..." required></textarea>
+            </div>
+            <div class="grup">
+                <label>Catatan / Kendala (Opsional)</label>
+                <input type="text" id="j_catatan" placeholder="Contoh: Siswa aktif / Penugasan LKS">
+            </div>
+            <button type="submit" class="btn-hijau">+ Simpan Jurnal</button>
+        </form>
+
+        <div style="margin-top: 22px; border-top: 1px solid #a7f3d0; padding-top: 15px; overflow-x: auto;">
+            <button type="button" class="btn-biru" onclick="unduhJurnalCSV()">📥 Unduh Laporan Jurnal (Excel/CSV)</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th><th>Tanggal</th><th>Jam</th><th>Kelas</th><th>Materi / Kegiatan</th><th>Catatan</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel_jurnal"></tbody>
+            </table>
+        </div>
     </div>
+
     <div id="tab_nilai" class="tab-isi">
         <p style="text-align:center; color:#047857; padding:30px;">Area Daftar Nilai (Siap diisi di Tahap C)</p>
     </div>
