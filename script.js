@@ -326,17 +326,10 @@ function unduhJurnalCSV() {
         csv.push(`${i + 1},"${d.tanggal}","${d.jam}","Kelas ${d.kelas}","${d.materi.replace(/"/g, '""')}","${(d.catatan || '-').replace(/"/g, '""')}"`);
     });
 
-    // --- 9. LOGIKA DAFTAR NILAI SISWA ---
+    // --- 9. LOGIKA DAFTAR NILAI (MODEL LINK) ---
 function getKunciNilai() {
     const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
     return sesi ? `nh_nilai_${sesi.user}_${sesi.tapel}` : 'nh_nilai_default';
-}
-
-function hitungPredikat(nilai) {
-    if (nilai >= 90) return 'A (Sangat Baik)';
-    if (nilai >= 80) return 'B (Baik)';
-    if (nilai >= 70) return 'C (Cukup)';
-    return 'D (Perlu Bimbingan)';
 }
 
 function muatTabelNilai() {
@@ -345,24 +338,19 @@ function muatTabelNilai() {
     const data = JSON.parse(localStorage.getItem(getKunciNilai())) || [];
     
     if (data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748b; padding:15px;">Belum ada data nilai siswa pada tahun ajaran ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:15px;">Belum ada laporan daftar nilai pada tahun ajaran ini.</td></tr>';
         return;
     }
 
     tbody.innerHTML = '';
     data.forEach((item, i) => {
-        const akhir = ((parseFloat(item.tugas) + parseFloat(item.uh) + parseFloat(item.ujian)) / 3).toFixed(1);
-        const predikat = hitungPredikat(parseFloat(akhir));
-
         tbody.innerHTML += `<tr>
             <td>${i + 1}</td>
-            <td><strong>${item.siswa}</strong></td>
-            <td>Kelas ${item.kelas}</td>
-            <td>${item.tugas}</td>
-            <td>${item.uh}</td>
-            <td>${item.ujian}</td>
-            <td><strong>${akhir}</strong></td>
-            <td>${predikat}</td>
+            <td>${item.tanggal}</td>
+            <td>${item.jenis}</td>
+            <td><strong>Kelas ${item.kelas}</strong></td>
+            <td>${item.materi}</td>
+            <td>${item.catatan || '-'}</td>
             <td><button type="button" class="btn-merah" style="padding:4px 9px; font-size:0.75rem;" onclick="hapusNilai(${i})">Hapus</button></td>
         </tr>`;
     });
@@ -374,11 +362,11 @@ function simpanNilai(e) {
     const data = JSON.parse(localStorage.getItem(kunci)) || [];
 
     data.push({
-        siswa: document.getElementById('n_siswa').value.trim(),
+        tanggal: document.getElementById('n_tanggal').value,
+        jenis: document.getElementById('n_jenis').value.trim(),
         kelas: document.getElementById('n_kelas').value,
-        tugas: document.getElementById('n_tugas').value,
-        uh: document.getElementById('n_uh').value,
-        ujian: document.getElementById('n_ujian').value
+        materi: document.getElementById('n_materi').value.trim(),
+        catatan: document.getElementById('n_catatan').value.trim()
     });
 
     localStorage.setItem(kunci, JSON.stringify(data));
@@ -388,7 +376,7 @@ function simpanNilai(e) {
 }
 
 function hapusNilai(index) {
-    if (confirm('Yakin ingin menghapus nilai siswa ini?')) {
+    if (confirm('Yakin ingin menghapus laporan nilai ini?')) {
         const kunci = getKunciNilai();
         const data = JSON.parse(localStorage.getItem(kunci)) || [];
         data.splice(index, 1);
@@ -403,16 +391,14 @@ function unduhNilaiCSV() {
 
     const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru')) || {};
     let csv = [
-        `DAFTAR NILAI SISWA - MTS. NURUL HUDA NW GONDANG`,
+        `LAPORAN DAFTAR NILAI - MTS. NURUL HUDA NW GONDANG`,
         `Nama Guru:,"${sesi.nama || '-'}",Mata Pelajaran:,"${sesi.mapel || '-'}",Tahun Ajaran:,"${sesi.tapel || '-'}"`,
         ``,
-        `No,Nama Siswa,Kelas,Nilai Tugas,Ulangan Harian,Ujian STS/SAS,Nilai Akhir,Predikat`
+        `No,Tanggal,Jenis Penilaian,Kelas,Keterangan & Link Nilai,Catatan`
     ];
 
     data.forEach((d, i) => {
-        const akhir = ((parseFloat(d.tugas) + parseFloat(d.uh) + parseFloat(d.ujian)) / 3).toFixed(1);
-        const predikat = hitungPredikat(parseFloat(akhir));
-        csv.push(`${i + 1},"${d.siswa.replace(/"/g, '""')}","Kelas ${d.kelas}",${d.tugas},${d.uh},${d.ujian},${akhir},"${predikat}"`);
+        csv.push(`${i + 1},"${d.tanggal}","${d.jenis}","Kelas ${d.kelas}","${d.materi.replace(/"/g, '""')}","${(d.catatan || '-').replace(/"/g, '""')}"`);
     });
 
     const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -422,15 +408,7 @@ function unduhNilaiCSV() {
     a.click();
 }
 
-
-    const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Jurnal_${(sesi.nama || 'Guru').replace(/\s+/g, '_')}_${(sesi.tapel || '').replace('/', '-')}.csv`;
-    a.click();
-}
-
-// --- 10. LOGIKA PRESENSI SISWA ---
+// --- 10. LOGIKA PRESENSI SISWA (MODEL LINK) ---
 function getKunciAbsen() {
     const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
     return sesi ? `nh_absen_${sesi.user}_${sesi.tapel}` : 'nh_absen_default';
@@ -442,7 +420,7 @@ function muatTabelAbsen() {
     const data = JSON.parse(localStorage.getItem(getKunciAbsen())) || [];
     
     if (data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:15px;">Belum ada catatan ketidakhadiran siswa pada tahun ajaran ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:15px;">Belum ada laporan presensi siswa pada tahun ajaran ini.</td></tr>';
         return;
     }
 
@@ -451,10 +429,10 @@ function muatTabelAbsen() {
         tbody.innerHTML += `<tr>
             <td>${i + 1}</td>
             <td>${item.tanggal}</td>
-            <td><strong>${item.siswa}</strong></td>
-            <td>Kelas ${item.kelas}</td>
-            <td>${item.status}</td>
-            <td>${item.ket || '-'}</td>
+            <td>${item.pertemuan}</td>
+            <td><strong>Kelas ${item.kelas}</strong></td>
+            <td>${item.materi}</td>
+            <td>${item.catatan || '-'}</td>
             <td><button type="button" class="btn-merah" style="padding:4px 9px; font-size:0.75rem;" onclick="hapusAbsen(${i})">Hapus</button></td>
         </tr>`;
     });
@@ -467,10 +445,10 @@ function simpanAbsen(e) {
 
     data.push({
         tanggal: document.getElementById('a_tanggal').value,
-        siswa: document.getElementById('a_siswa').value.trim(),
+        pertemuan: document.getElementById('a_pertemuan').value.trim(),
         kelas: document.getElementById('a_kelas').value,
-        status: document.getElementById('a_status').value,
-        ket: document.getElementById('a_ket').value.trim()
+        materi: document.getElementById('a_materi').value.trim(),
+        catatan: document.getElementById('a_catatan').value.trim()
     });
 
     localStorage.setItem(kunci, JSON.stringify(data));
@@ -480,7 +458,7 @@ function simpanAbsen(e) {
 }
 
 function hapusAbsen(index) {
-    if (confirm('Yakin ingin menghapus catatan presensi ini?')) {
+    if (confirm('Yakin ingin menghapus laporan presensi ini?')) {
         const kunci = getKunciAbsen();
         const data = JSON.parse(localStorage.getItem(kunci)) || [];
         data.splice(index, 1);
@@ -495,14 +473,14 @@ function unduhAbsenCSV() {
 
     const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru')) || {};
     let csv = [
-        `REKAP KETIDAKHADIRAN SISWA - MTS. NURUL HUDA NW GONDANG`,
+        `LAPORAN PRESENSI SISWA - MTS. NURUL HUDA NW GONDANG`,
         `Nama Guru:,"${sesi.nama || '-'}",Mata Pelajaran:,"${sesi.mapel || '-'}",Tahun Ajaran:,"${sesi.tapel || '-'}"`,
         ``,
-        `No,Tanggal,Nama Siswa,Kelas,Status Kehadiran,Keterangan`
+        `No,Tanggal,Pertemuan / Bulan,Kelas,Ringkasan & Link Absen,Catatan`
     ];
 
     data.forEach((d, i) => {
-        csv.push(`${i + 1},"${d.tanggal}","${d.siswa.replace(/"/g, '""')}","Kelas ${d.kelas}","${d.status}","${(d.ket || '-').replace(/"/g, '""')}"`);
+        csv.push(`${i + 1},"${d.tanggal}","${d.pertemuan}","Kelas ${d.kelas}","${d.materi.replace(/"/g, '""')}","${(d.catatan || '-').replace(/"/g, '""')}"`);
     });
 
     const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -511,4 +489,5 @@ function unduhAbsenCSV() {
     a.download = `Presensi_${(sesi.nama || 'Guru').replace(/\s+/g, '_')}_${(sesi.tapel || '').replace('/', '-')}.csv`;
     a.click();
 }
+
 
