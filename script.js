@@ -129,6 +129,7 @@ function tampilkanDasbor(guru) {
     muatDaftarKelas();
     muatTabelJurnal();
     muatTabelNilai();
+    muatTabelAbsen();
 }
 
 function tampilkanAdmin() {
@@ -429,4 +430,85 @@ function unduhNilaiCSV() {
     a.click();
 }
 
+// --- 10. LOGIKA PRESENSI SISWA ---
+function getKunciAbsen() {
+    const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
+    return sesi ? `nh_absen_${sesi.user}_${sesi.tapel}` : 'nh_absen_default';
+}
+
+function muatTabelAbsen() {
+    const tbody = document.getElementById('tabel_absen');
+    if (!tbody) return;
+    const data = JSON.parse(localStorage.getItem(getKunciAbsen())) || [];
+    
+    if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:15px;">Belum ada catatan ketidakhadiran siswa pada tahun ajaran ini.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = '';
+    data.forEach((item, i) => {
+        tbody.innerHTML += `<tr>
+            <td>${i + 1}</td>
+            <td>${item.tanggal}</td>
+            <td><strong>${item.siswa}</strong></td>
+            <td>Kelas ${item.kelas}</td>
+            <td>${item.status}</td>
+            <td>${item.ket || '-'}</td>
+            <td><button type="button" class="btn-merah" style="padding:4px 9px; font-size:0.75rem;" onclick="hapusAbsen(${i})">Hapus</button></td>
+        </tr>`;
+    });
+}
+
+function simpanAbsen(e) {
+    e.preventDefault();
+    const kunci = getKunciAbsen();
+    const data = JSON.parse(localStorage.getItem(kunci)) || [];
+
+    data.push({
+        tanggal: document.getElementById('a_tanggal').value,
+        siswa: document.getElementById('a_siswa').value.trim(),
+        kelas: document.getElementById('a_kelas').value,
+        status: document.getElementById('a_status').value,
+        ket: document.getElementById('a_ket').value.trim()
+    });
+
+    localStorage.setItem(kunci, JSON.stringify(data));
+    document.getElementById('form_absen').reset();
+    muatDaftarKelas();
+    muatTabelAbsen();
+}
+
+function hapusAbsen(index) {
+    if (confirm('Yakin ingin menghapus catatan presensi ini?')) {
+        const kunci = getKunciAbsen();
+        const data = JSON.parse(localStorage.getItem(kunci)) || [];
+        data.splice(index, 1);
+        localStorage.setItem(kunci, JSON.stringify(data));
+        muatTabelAbsen();
+    }
+}
+
+function unduhAbsenCSV() {
+    const data = JSON.parse(localStorage.getItem(getKunciAbsen())) || [];
+    if (data.length === 0) return alert('Belum ada data presensi untuk diunduh.');
+
+    const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru')) || {};
+    let csv = [
+        `REKAP KETIDAKHADIRAN SISWA - MTS. NURUL HUDA NW GONDANG`,
+        `Nama Guru:,"${sesi.nama || '-'}",Mata Pelajaran:,"${sesi.mapel || '-'}",Tahun Ajaran:,"${sesi.tapel || '-'}"`,
+        ``,
+        `No,Tanggal,Nama Siswa,Kelas,Status Kehadiran,Keterangan`
+    ];
+
+    data.forEach((d, i) => {
+        csv.push(`${i + 1},"${d.tanggal}","${d.siswa.replace(/"/g, '""')}","Kelas ${d.kelas}","${d.status}","${(d.ket || '-').replace(/"/g, '""')}"`);
+    });
+
+    const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Presensi_${(sesi.nama || 'Guru').replace(/\s+/g, '_')}_${(sesi.tapel || '').replace('/', '-')}.csv`;
+    a.click();
+}
 
