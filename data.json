@@ -1,10 +1,9 @@
 {
   "madrasah": "MTS. NURUL HUDA NW GONDANG",
-  "tahun_ajaran": [
-    "2026/2027",
-    "2027/2028"
+  "tahun_aktif": "2026/2027",
+  "riwayat_tahun_ajaran": [
+    "2026/2027"
   ],
-  
   "mata_pelajaran": [
     "Al-Qur'an Hadis",
     "Akidah Akhlak",
@@ -25,6 +24,5 @@
     "Tahfidz Al-Qur'an",
     "Bimbingan Konseling (BK)"
   ],
-  
   "kelas_default": ["VII", "VIII", "IX"]
 }
