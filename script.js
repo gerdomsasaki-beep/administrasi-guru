@@ -247,3 +247,86 @@ function hapusKelasTerpilih(idSelect) {
     }
 }
 
+// --- 8. LOGIKA JURNAL MENGAJAR ---
+function getKunciJurnal() {
+    const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
+    return sesi ? `nh_jurnal_${sesi.user}_${sesi.tapel}` : 'nh_jurnal_default';
+}
+
+function muatTabelJurnal() {
+    const tbody = document.getElementById('tabel_jurnal');
+    if (!tbody) return;
+    const data = JSON.parse(localStorage.getItem(getKunciJurnal())) || [];
+    
+    if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:15px;">Belum ada catatan jurnal mengajar pada tahun ajaran ini.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = '';
+    data.forEach((item, i) => {
+        tbody.innerHTML += `<tr>
+            <td>${i + 1}</td>
+            <td>${item.tanggal}</td>
+            <td>${item.jam}</td>
+            <td><strong>Kelas ${item.kelas}</strong></td>
+            <td>${item.materi}</td>
+            <td>${item.catatan || '-'}</td>
+            <td><button type="button" class="btn-merah" style="padding:4px 9px; font-size:0.75rem;" onclick="hapusJurnal(${i})">Hapus</button></td>
+        </tr>`;
+    });
+}
+
+function simpanJurnal(e) {
+    e.preventDefault();
+    const kunci = getKunciJurnal();
+    const data = JSON.parse(localStorage.getItem(kunci)) || [];
+
+    data.push({
+        tanggal: document.getElementById('j_tanggal').value,
+        jam: document.getElementById('j_jam').value.trim(),
+        kelas: document.getElementById('j_kelas').value,
+        materi: document.getElementById('j_materi').value.trim(),
+        catatan: document.getElementById('j_catatan').value.trim()
+    });
+
+    localStorage.setItem(kunci, JSON.stringify(data));
+    document.getElementById('form_jurnal').reset();
+    muatDaftarKelas();
+    muatTabelJurnal();
+}
+
+function hapusJurnal(index) {
+    if (confirm('Yakin ingin menghapus catatan jurnal ini?')) {
+        const kunci = getKunciJurnal();
+        const data = JSON.parse(localStorage.getItem(kunci)) || [];
+        data.splice(index, 1);
+        localStorage.setItem(kunci, JSON.stringify(data));
+        muatTabelJurnal();
+    }
+}
+
+function unduhJurnalCSV() {
+    const data = JSON.parse(localStorage.getItem(getKunciJurnal())) || [];
+    if (data.length === 0) return alert('Belum ada data jurnal untuk diunduh.');
+
+    const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru')) || {};
+    let csv = [
+        `JURNAL MENGAJAR GURU - MTS. NURUL HUDA NW GONDANG`,
+        `Nama Guru:,"${sesi.nama || '-'}",Mata Pelajaran:,"${sesi.mapel || '-'}",Tahun Ajaran:,"${sesi.tapel || '-'}"`,
+        ``,
+        `No,Tanggal,Jam Ke,Kelas,Materi / Kegiatan,Catatan`
+    ];
+
+    data.forEach((d, i) => {
+        csv.push(`${i + 1},"${d.tanggal}","${d.jam}","Kelas ${d.kelas}","${d.materi.replace(/"/g, '""')}","${(d.catatan || '-').replace(/"/g, '""')}"`);
+    });
+
+    const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Jurnal_${(sesi.nama || 'Guru').replace(/\s+/g, '_')}_${(sesi.tapel || '').replace('/', '-')}.csv`;
+    a.click();
+}
+
+
