@@ -71,7 +71,7 @@ function aksiLogin() {
 
     if (!user || pass.length < 6) return;
 
-    if (user === 'admin' && pass === 'admin123') {
+    if (user === 'Admin' && pass === 'admin2576') {
         const admin = { nama: 'Administrator Madrasah', user: 'admin', mapel: 'Semua Mapel', isAdmin: true };
         localStorage.setItem('nh_sesi_sementara', JSON.stringify(admin));
         bukaLayarRole(admin);
