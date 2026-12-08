@@ -126,6 +126,9 @@ function tampilkanDasbor(guru) {
     document.getElementById('layar_role').style.display = 'none';
     document.getElementById('layar_aplikasi').style.display = 'block';
     document.getElementById('info_guru_login').innerText = `${guru.nama} | Role: ${guru.role} | Mapel: ${guru.mapel} | TA: ${guru.tapel}`;
+    muatDaftarKelas();
+    muatTabelJurnal();
+    muatTabelNilai();
 }
 
 function tampilkanAdmin() {
