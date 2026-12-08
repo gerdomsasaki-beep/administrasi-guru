@@ -175,3 +175,75 @@ window.onload = async function() {
         else tampilkanDasbor(sesi);
     }
 };
+
+// --- 7. NAVIGASI TAB & KELOLA KELAS MANDIRI ---
+function bukaTab(idTab, tombol) {
+    document.querySelectorAll('.tab-isi').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(idTab).classList.add('active');
+    tombol.classList.add('active');
+}
+
+function getKunciKelasGuru() {
+    const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
+    return sesi ? `nh_kelas_${sesi.user}` : 'nh_kelas_default';
+}
+
+async function muatDaftarKelas() {
+    const kunci = getKunciKelasGuru();
+    let daftarKelas = JSON.parse(localStorage.getItem(kunci));
+    
+    // Jika guru baru pertama kali masuk, ambil kelas bawaan dari data.json
+    if (!daftarKelas) {
+        try {
+            const res = await fetch('data.json');
+            const data = await res.json();
+            daftarKelas = data.kelas_default || ['VII', 'VIII', 'IX'];
+        } catch (e) {
+            daftarKelas = ['VII', 'VIII', 'IX'];
+        }
+        localStorage.setItem(kunci, JSON.stringify(daftarKelas));
+    }
+
+    document.querySelectorAll('.pilih-kelas').forEach(select => {
+        const nilaiLama = select.value;
+        select.innerHTML = '';
+        daftarKelas.forEach(kls => {
+            select.innerHTML += `<option value="${kls}">Kelas ${kls}</option>`;
+        });
+        if (daftarKelas.includes(nilaiLama)) select.value = nilaiLama;
+    });
+}
+
+function tambahKelas() {
+    const input = document.getElementById('input_kelas_baru');
+    const nama = input.value.trim().toUpperCase();
+    if (!nama) return alert('Ketik nama kelas terlebih dahulu (contoh: VII A)');
+
+    const kunci = getKunciKelasGuru();
+    let daftarKelas = JSON.parse(localStorage.getItem(kunci)) || ['VII', 'VIII', 'IX'];
+    if (daftarKelas.includes(nama)) return alert('Kelas tersebut sudah ada di daftar Anda.');
+
+    daftarKelas.push(nama);
+    localStorage.setItem(kunci, JSON.stringify(daftarKelas));
+    input.value = '';
+    muatDaftarKelas();
+    alert(`Kelas ${nama} berhasil ditambahkan!`);
+}
+
+function hapusKelasTerpilih(idSelect) {
+    const kunci = getKunciKelasGuru();
+    let daftarKelas = JSON.parse(localStorage.getItem(kunci)) || [];
+    if (daftarKelas.length <= 1) return alert('Minimal harus menyisakan 1 kelas.');
+
+    const select = document.getElementById(idSelect);
+    if (!select) return;
+    const kelasDipilih = select.value;
+
+    if (confirm(`Yakin ingin menghapus Kelas ${kelasDipilih} dari daftar Anda?`)) {
+        daftarKelas = daftarKelas.filter(kls => kls !== kelasDipilih);
+        localStorage.setItem(kunci, JSON.stringify(daftarKelas));
+        muatDaftarKelas();
+    }
+}
+
