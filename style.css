@@ -2,7 +2,7 @@
 body { background-color: #ecfdf5; padding: 20px 15px; color: #1e293b; }
 .container { max-width: 920px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(6,78,59,0.12); overflow: hidden; border: 1px solid #a7f3d0; }
 
-/* Layout Login 2 Kolom */
+/* 1. Layout Login 2 Kolom */
 .login-wrap { display: flex; min-height: 500px; }
 .kiri { flex: 1; background: linear-gradient(rgba(6,78,59,0.85), rgba(4,120,87,0.92)), url('https://unsplash.com') center/cover; color: #fff; padding: 35px 25px; display: flex; align-items: center; }
 .info-card { background: rgba(4,120,87,0.7); padding: 22px; border-radius: 8px; border-left: 4px solid #f59e0b; }
@@ -25,10 +25,19 @@ input:focus, select:focus { outline: none; border-color: #059669; }
 .btn-merah { background: #dc2626; color: #fff; border: none; padding: 10px 18px; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
 .tautan { color: #047857; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
-.sub-footer { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 30px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background: #d1fae5; border-top: 1px solid #a7f3d0; }
+/* 2. Layar Pilih Role (Gaya Portal e-RKAM) */
+.role-wrap { padding: 35px 25px; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; }
+.role-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+.role-box { max-width: 420px; width: 100%; margin: 25px auto; }
 
-/* Dasbor Setelah Login */
+/* 3. Dasbor & Tabel */
 header { background: linear-gradient(135deg, #047857, #064e3b); color: #fff; padding: 22px; text-align: center; border-bottom: 4px solid #f59e0b; }
 header p { color: #fde68a; font-weight: 600; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 9px 10px; border: 1px solid #a7f3d0; text-align: left; }
+th { background: #d1fae5; color: #064e3b; }
+
+.sub-footer { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 25px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background: #d1fae5; border-top: 1px solid #a7f3d0; }
+
 @media (max-width: 720px) { .login-wrap { flex-direction: column; } .kanan { padding: 25px 20px; } }
