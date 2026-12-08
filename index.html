@@ -186,41 +186,41 @@
         </div>
     </div>
 
-        <!-- TAB 2: DAFTAR NILAI SISWA -->
+            <!-- TAB 2: DAFTAR NILAI SISWA (MODEL LINK & RINGKASAN) -->
     <div id="tab_nilai" class="tab-isi">
-        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Input Penilaian Hasil Belajar Siswa</h3>
+        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Laporan & Tautan Daftar Nilai Siswa</h3>
         <form id="form_nilai" onsubmit="simpanNilai(event)">
             <div class="form-grid">
                 <div class="grup">
-                    <label>Nama Lengkap Siswa</label>
-                    <input type="text" id="n_siswa" placeholder="Nama lengkap siswa" required>
+                    <label>Tanggal</label>
+                    <input type="date" id="n_tanggal" required>
+                </div>
+                <div class="grup">
+                    <label>Jenis Penilaian</label>
+                    <input type="text" id="n_jenis" placeholder="Contoh: Tugas 1 / UH Bab 1 / STS" required>
                 </div>
                 <div class="grup">
                     <label>Kelas</label>
                     <select id="n_kelas" class="pilih-kelas" required></select>
                 </div>
-                <div class="grup">
-                    <label>Nilai Tugas (0-100)</label>
-                    <input type="number" id="n_tugas" min="0" max="100" placeholder="0 - 100" required>
-                </div>
-                <div class="grup">
-                    <label>Ulangan Harian (0-100)</label>
-                    <input type="number" id="n_uh" min="0" max="100" placeholder="0 - 100" required>
-                </div>
-                <div class="grup">
-                    <label>Ujian STS/SAS (0-100)</label>
-                    <input type="number" id="n_ujian" min="0" max="100" placeholder="0 - 100" required>
-                </div>
             </div>
-            <button type="submit" class="btn-hijau">+ Simpan Nilai</button>
+            <div class="grup">
+                <label>Keterangan & Tautan / Link Daftar Nilai (Google Sheets / Drive)</label>
+                <textarea id="n_materi" rows="2" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:5px;" placeholder="Contoh: Rekap Nilai UH 1. Link: https://google.com..." required></textarea>
+            </div>
+            <div class="grup">
+                <label>Catatan (Opsional)</label>
+                <input type="text" id="n_catatan" placeholder="Contoh: Tuntas semua / 2 siswa susulan">
+            </div>
+            <button type="submit" class="btn-hijau">+ Simpan Daftar Nilai</button>
         </form>
 
         <div style="margin-top: 22px; border-top: 1px solid #a7f3d0; padding-top: 15px; overflow-x: auto;">
-            <button type="button" class="btn-biru" onclick="unduhNilaiCSV()">📥 Unduh Daftar Nilai (Excel/CSV)</button>
+            <button type="button" class="btn-biru" onclick="unduhNilaiCSV()">📥 Unduh Laporan Nilai (Excel/CSV)</button>
             <table>
                 <thead>
                     <tr>
-                        <th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Tugas</th><th>UH</th><th>Ujian</th><th>Nilai Akhir</th><th>Predikat</th><th>Aksi</th>
+                        <th>No</th><th>Tanggal</th><th>Jenis Penilaian</th><th>Kelas</th><th>Keterangan & Link Nilai</th><th>Catatan</th><th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="tabel_nilai"></tbody>
@@ -228,9 +228,9 @@
         </div>
     </div>
 
-        <!-- TAB 3: PRESENSI SISWA -->
+    <!-- TAB 3: PRESENSI SISWA (MODEL LINK & RINGKASAN) -->
     <div id="tab_absen" class="tab-isi">
-        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Catatan Ketidakhadiran Siswa</h3>
+        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Laporan & Tautan Presensi Siswa</h3>
         <form id="form_absen" onsubmit="simpanAbsen(event)">
             <div class="form-grid">
                 <div class="grup">
@@ -238,42 +238,37 @@
                     <input type="date" id="a_tanggal" required>
                 </div>
                 <div class="grup">
-                    <label>Nama Lengkap Siswa</label>
-                    <input type="text" id="a_siswa" placeholder="Nama lengkap siswa" required>
+                    <label>Pertemuan / Bulan</label>
+                    <input type="text" id="a_pertemuan" placeholder="Contoh: Pertemuan 1 / Rekap Bulan Juli" required>
                 </div>
                 <div class="grup">
                     <label>Kelas</label>
                     <select id="a_kelas" class="pilih-kelas" required></select>
                 </div>
-                <div class="grup">
-                    <label>Status Kehadiran</label>
-                    <select id="a_status" required>
-                        <option value="Sakit (S)">Sakit (S)</option>
-                        <option value="Izin (I)">Izin (I)</option>
-                        <option value="Alpa (A)">Alpa / Tanpa Keterangan (A)</option>
-                    </select>
-                </div>
             </div>
             <div class="grup">
-                <label>Keterangan Tambahan (Opsional)</label>
-                <input type="text" id="a_ket" placeholder="Contoh: Surat izin orang tua / Sakit demam">
+                <label>Ringkasan Kehadiran & Tautan / Link Absensi Siswa</label>
+                <textarea id="a_materi" rows="2" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:5px;" placeholder="Contoh: Hadir 28, Sakit 1. Link Absen: https://google.com..." required></textarea>
             </div>
-            <button type="submit" class="btn-hijau">+ Catat Presensi</button>
+            <div class="grup">
+                <label>Catatan (Opsional)</label>
+                <input type="text" id="a_catatan" placeholder="Contoh: Nihil / Ahmad sakit demam">
+            </div>
+            <button type="submit" class="btn-hijau">+ Simpan Presensi</button>
         </form>
 
         <div style="margin-top: 22px; border-top: 1px solid #a7f3d0; padding-top: 15px; overflow-x: auto;">
-            <button type="button" class="btn-biru" onclick="unduhAbsenCSV()">📥 Unduh Rekap Presensi (Excel/CSV)</button>
+            <button type="button" class="btn-biru" onclick="unduhAbsenCSV()">📥 Unduh Laporan Presensi (Excel/CSV)</button>
             <table>
                 <thead>
                     <tr>
-                        <th>No</th><th>Tanggal</th><th>Nama Siswa</th><th>Kelas</th><th>Status</th><th>Keterangan</th><th>Aksi</th>
+                        <th>No</th><th>Tanggal</th><th>Pertemuan / Bulan</th><th>Kelas</th><th>Ringkasan & Link Absen</th><th>Catatan</th><th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="tabel_absen"></tbody>
             </table>
         </div>
     </div>
-
 
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang</footer>
 </div>
@@ -302,6 +297,6 @@
     <footer>&copy; 2026 Admin MTs. Nurul Huda NW Gondang</footer>
 </div>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>
