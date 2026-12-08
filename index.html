@@ -228,9 +228,52 @@
         </div>
     </div>
 
+        <!-- TAB 3: PRESENSI SISWA -->
     <div id="tab_absen" class="tab-isi">
-        <p style="text-align:center; color:#047857; padding:30px;">Area Presensi Siswa (Siap diisi di Tahap C)</p>
+        <h3 style="color: #064e3b; margin-bottom: 14px; border-bottom: 2px solid #d1fae5; padding-bottom: 6px;">Catatan Ketidakhadiran Siswa</h3>
+        <form id="form_absen" onsubmit="simpanAbsen(event)">
+            <div class="form-grid">
+                <div class="grup">
+                    <label>Tanggal</label>
+                    <input type="date" id="a_tanggal" required>
+                </div>
+                <div class="grup">
+                    <label>Nama Lengkap Siswa</label>
+                    <input type="text" id="a_siswa" placeholder="Nama lengkap siswa" required>
+                </div>
+                <div class="grup">
+                    <label>Kelas</label>
+                    <select id="a_kelas" class="pilih-kelas" required></select>
+                </div>
+                <div class="grup">
+                    <label>Status Kehadiran</label>
+                    <select id="a_status" required>
+                        <option value="Sakit (S)">Sakit (S)</option>
+                        <option value="Izin (I)">Izin (I)</option>
+                        <option value="Alpa (A)">Alpa / Tanpa Keterangan (A)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grup">
+                <label>Keterangan Tambahan (Opsional)</label>
+                <input type="text" id="a_ket" placeholder="Contoh: Surat izin orang tua / Sakit demam">
+            </div>
+            <button type="submit" class="btn-hijau">+ Catat Presensi</button>
+        </form>
+
+        <div style="margin-top: 22px; border-top: 1px solid #a7f3d0; padding-top: 15px; overflow-x: auto;">
+            <button type="button" class="btn-biru" onclick="unduhAbsenCSV()">📥 Unduh Rekap Presensi (Excel/CSV)</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th><th>Tanggal</th><th>Nama Siswa</th><th>Kelas</th><th>Status</th><th>Keterangan</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel_absen"></tbody>
+            </table>
+        </div>
     </div>
+
 
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang</footer>
 </div>
@@ -259,6 +302,6 @@
     <footer>&copy; 2026 Admin MTs. Nurul Huda NW Gondang</footer>
 </div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
