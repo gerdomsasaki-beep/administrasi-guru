@@ -124,14 +124,36 @@
         <h1>APLIKASI ADMINISTRASI GURU</h1>
         <p>MTS. NURUL HUDA NW GONDANG</p>
         <div id="info_guru_login" style="margin-top: 8px; font-size: 0.85rem; color: #ecfdf5;"></div>
-        <button onclick="aksiLogout()" class="btn-merah" style="margin-top: 10px; padding: 5px 14px; font-size: 0.8rem;">Keluar / Logout</button>
+        <button onclick="aksiLogout()" class="btn-merah" style="margin-top: 10px; padding: 5px 14px; font-size: 0.8rem;">Keluar / Ganti Role</button>
     </header>
-    <div style="padding: 40px 20px; text-align: center; color: #064e3b;">
-        <h3>Selamat Datang di Ruang Kerja Guru!</h3>
-        <p style="margin-top: 8px; font-size: 0.9rem;">Alur Login, Daftar, dan Pilih Role sudah aktif. Menu administrasi siap kita pasang di sini.</p>
+
+    <!-- Panel Kelola Kelas Mandiri -->
+    <div class="panel-kelas">
+        <input type="text" id="input_kelas_baru" placeholder="Tambah Kelas Baru (cth: VII A)" style="flex: 1; min-width: 180px;">
+        <button type="button" class="btn-hijau" style="padding: 8px 14px; font-size: 0.85rem;" onclick="tambahKelas()">+ Tambah Kelas</button>
     </div>
+
+    <!-- Menu Navigasi Tab -->
+    <nav>
+        <button class="nav-btn active" onclick="bukaTab('tab_jurnal', this)">📖 Jurnal Mengajar</button>
+        <button class="nav-btn" onclick="bukaTab('tab_nilai', this)">📊 Daftar Nilai</button>
+        <button class="nav-btn" onclick="bukaTab('tab_absen', this)">✅ Presensi Siswa</button>
+    </nav>
+
+    <!-- Area Konten Per Menu -->
+    <div id="tab_jurnal" class="tab-isi active">
+        <p style="text-align:center; color:#047857; padding:30px;">Area Jurnal Mengajar (Siap diisi di Tahap B)</p>
+    </div>
+    <div id="tab_nilai" class="tab-isi">
+        <p style="text-align:center; color:#047857; padding:30px;">Area Daftar Nilai (Siap diisi di Tahap C)</p>
+    </div>
+    <div id="tab_absen" class="tab-isi">
+        <p style="text-align:center; color:#047857; padding:30px;">Area Presensi Siswa (Siap diisi di Tahap C)</p>
+    </div>
+
     <footer>&copy; 2026 MTs. Nurul Huda NW Gondang</footer>
 </div>
+
 
 <!-- 4. PANEL ADMIN / OPERATOR MADRASAH -->
 <div class="container" id="layar_admin" style="display: none;">
@@ -156,6 +178,6 @@
     <footer>&copy; 2026 Admin MTs. Nurul Huda NW Gondang</footer>
 </div>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
