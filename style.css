@@ -41,3 +41,14 @@ th { background: #d1fae5; color: #064e3b; }
 footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #065f46; background: #d1fae5; border-top: 1px solid #a7f3d0; }
 
 @media (max-width: 720px) { .login-wrap { flex-direction: column; } .kanan { padding: 25px 20px; } }
+
+/* 4. Menu Navigasi & Konten Dasbor Guru */
+.panel-kelas { background: #f0fdf4; padding: 12px 20px; border-bottom: 1px solid #a7f3d0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+nav { display: flex; background: #d1fae5; border-bottom: 1px solid #a7f3d0; overflow-x: auto; }
+.nav-btn { flex: 1; padding: 12px 15px; border: none; background: none; cursor: pointer; font-weight: 600; color: #065f46; font-size: 0.9rem; white-space: nowrap; }
+.nav-btn.active { background: #fff; color: #047857; border-top: 3px solid #047857; }
+.tab-isi { display: none; padding: 20px; min-height: 280px; }
+.tab-isi.active { display: block; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.btn-biru { background: #0284c7; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.85rem; margin-bottom: 10px; }
+
