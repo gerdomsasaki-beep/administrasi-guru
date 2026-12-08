@@ -1,64 +1,71 @@
-// 1. Muat daftar Mata Pelajaran & Tahun Ajaran dari data.json
+let tahunAktifMaster = "2026/2027";
+
+// 1. Muat Data Master dari data.json
 async function muatDataMaster() {
     try {
-                const selectTahunMasuk = document.getElementById('pilih_tahun_masuk');
-        if (selectTahunMasuk) {
-            selectTahunMasuk.innerHTML = '';
-            data.tahun_ajaran.forEach(ta => {
-                selectTahunMasuk.innerHTML += `<option value="${ta}">${ta}</option>`;
-            });
-
         const res = await fetch('data.json');
         const data = await res.json();
+        tahunAktifMaster = data.tahun_aktif || "2026/2027";
 
+        // Update badge tahun di layar login
+        const badge = document.getElementById('badge_tahun_login');
+        if (badge) badge.innerText = `TAHUN AJARAN ${tahunAktifMaster}`;
+
+        // Isi pilihan Mapel di form daftar
         const selectMapel = document.getElementById('reg_mapel');
-        selectMapel.innerHTML = '';
-        data.mata_pelajaran.forEach(mapel => {
-            selectMapel.innerHTML += `<option value="${mapel}">${mapel}</option>`;
-        });
+        if (selectMapel) {
+            selectMapel.innerHTML = '';
+            data.mata_pelajaran.forEach(m => {
+                selectMapel.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        }
 
-        const selectTapel = document.getElementById('reg_tapel');
-        selectTapel.innerHTML = '';
-        data.tahun_ajaran.forEach(ta => {
-            selectTapel.innerHTML += `<option value="${ta}">${ta}</option>`;
-        });
+        // Isi riwayat Tahun Ajaran di layar Pilih Role
+        const selectTahun = document.getElementById('pilih_tahun_masuk');
+        if (selectTahun) {
+            selectTahun.innerHTML = '';
+            const daftarTahun = data.riwayat_tahun_ajaran || [tahunAktifMaster];
+            daftarTahun.forEach(ta => {
+                selectTahun.innerHTML += `<option value="${ta}">${ta}</option>`;
+            });
+            selectTahun.value = tahunAktifMaster;
+        }
     } catch (e) {
         console.error('Gagal memuat data.json:', e);
     }
 }
 
-// 2. Pindah tampilan antara Form Login dan Form Daftar
+// 2. Pindah Form Login <-> Form Daftar
 function bukaDaftar(tampil) {
     document.getElementById('box_login').style.display = tampil ? 'none' : 'block';
     document.getElementById('box_daftar').style.display = tampil ? 'block' : 'none';
 }
 
-// 3. Simpan pendaftaran guru baru
+// 3. Simpan Pendaftaran Guru Baru
 function aksiDaftar() {
     const nama = document.getElementById('reg_nama').value.trim();
     const user = document.getElementById('reg_user').value.trim();
     const mapel = document.getElementById('reg_mapel').value;
-    const tapel = document.getElementById('reg_tapel').value;
     const pass = document.getElementById('reg_pass').value;
 
     if (!nama || !user) return alert('Nama Lengkap dan NIP/Email wajib diisi!');
     if (pass.length < 6) return alert('Password minimal 6 karakter!');
 
     let daftarAkun = JSON.parse(localStorage.getItem('nh_akun_guru')) || [];
-    if (daftarAkun.some(akun => akun.user === user)) {
+    if (daftarAkun.some(a => a.user === user)) {
         return alert('NIP atau Email ini sudah terdaftar! Silakan langsung Login.');
     }
 
-    daftarAkun.push({ nama, user, mapel, tapel, pass });
+    daftarAkun.push({ nama, user, mapel, pass });
     localStorage.setItem('nh_akun_guru', JSON.stringify(daftarAkun));
 
-    alert('Pendaftaran berhasil! Silakan login menggunakan NIP/Email dan Password Anda.');
+    alert('Pendaftaran berhasil! Silakan login menggunakan akun Anda.');
     document.getElementById('in_user').value = user;
     document.getElementById('in_pass').value = '';
     bukaDaftar(false);
 }
 
-// 4. Validasi Login -> Arahkan ke Layar Pilih Role
+// 4. Validasi Login -> Buka Layar Pilih Role
 function aksiLogin() {
     const user = document.getElementById('in_user').value.trim();
     const pass = document.getElementById('in_pass').value;
@@ -71,32 +78,27 @@ function aksiLogin() {
 
     if (!user || pass.length < 6) return;
 
-    // Jika login memakai akun admin bawaan
+    // Login Admin Bawaan
     if (user === 'admin' && pass === 'admin123') {
-        const akunAdmin = { nama: 'Administrator Madrasah', user: 'admin', mapel: 'Semua Mapel', tapel: '2026/2027', isAdmin: true };
-        localStorage.setItem('nh_sesi_sementara', JSON.stringify(akunAdmin));
-        bukaLayarRole(akunAdmin);
+        const admin = { nama: 'Administrator Madrasah', user: 'admin', mapel: 'Semua Mapel', isAdmin: true };
+        localStorage.setItem('nh_sesi_sementara', JSON.stringify(admin));
+        bukaLayarRole(admin);
         return;
     }
 
     let daftarAkun = JSON.parse(localStorage.getItem('nh_akun_guru')) || [];
-    const akunCocok = daftarAkun.find(a => a.user === user && a.pass === pass);
+    const cocok = daftarAkun.find(a => a.user === user && a.pass === pass);
+    if (!cocok) return alert('Akun tidak ditemukan atau Password salah!');
 
-    if (!akunCocok) {
-        return alert('Akun tidak ditemukan atau Password salah! Klik tulisan "Daftar" jika belum punya akun.');
-    }
-
-    localStorage.setItem('nh_sesi_sementara', JSON.stringify(akunCocok));
-    bukaLayarRole(akunCocok);
+    localStorage.setItem('nh_sesi_sementara', JSON.stringify(cocok));
+    bukaLayarRole(cocok);
 }
 
-// 5. Tampilkan Layar Pilih Role & Tahun (Seperti e-RKAM)
+// 5. Layar Pilih Role & Tahun Ajaran
 function bukaLayarRole(akun) {
     document.getElementById('layar_login').style.display = 'none';
     document.getElementById('layar_role').style.display = 'block';
-    
     const roleSelect = document.getElementById('pilih_role_masuk');
-    // Jika bukan admin bawaan, sembunyikan opsi Kepala Madrasah / Admin
     roleSelect.innerHTML = `
         <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
         <option value="Wali Kelas">Wali Kelas</option>
@@ -105,33 +107,27 @@ function bukaLayarRole(akun) {
     if (akun.isAdmin) roleSelect.value = 'Kepala Madrasah / Admin';
 }
 
-// 6. Konfirmasi Role & Masuk ke Dasbor yang Sesuai
 function konfirmasiRoleMasuk() {
     const akun = JSON.parse(localStorage.getItem('nh_sesi_sementara'));
-    const roleDipilih = document.getElementById('pilih_role_masuk').value;
-    const tahunDipilih = document.getElementById('pilih_tahun_masuk').value;
+    const role = document.getElementById('pilih_role_masuk').value;
+    const tapel = document.getElementById('pilih_tahun_masuk').value;
 
-    const sesiLengkap = { ...akun, role: roleDipilih, tapel: tahunDipilih };
-    localStorage.setItem('nh_sesi_guru', JSON.stringify(sesiLengkap));
-
+    const sesi = { ...akun, role, tapel };
+    localStorage.setItem('nh_sesi_guru', JSON.stringify(sesi));
     document.getElementById('layar_role').style.display = 'none';
 
-    if (roleDipilih === 'Kepala Madrasah / Admin') {
-        tampilkanAdmin();
-    } else {
-        tampilkanDasbor(sesiLengkap);
-    }
+    if (role === 'Kepala Madrasah / Admin') tampilkanAdmin();
+    else tampilkanDasbor(sesi);
 }
 
-// 7. Tampilkan Dasbor Guru
+// 6. Dasbor Guru & Panel Admin
 function tampilkanDasbor(guru) {
     document.getElementById('layar_login').style.display = 'none';
     document.getElementById('layar_role').style.display = 'none';
     document.getElementById('layar_aplikasi').style.display = 'block';
-    document.getElementById('info_guru_login').innerText = `${guru.nama} | Role: ${guru.role || 'Guru'} | Mapel: ${guru.mapel} | TA: ${guru.tapel}`;
+    document.getElementById('info_guru_login').innerText = `${guru.nama} | Role: ${guru.role} | Mapel: ${guru.mapel} | TA: ${guru.tapel}`;
 }
 
-// 8. Panel Admin Kelola Akun Guru
 function tampilkanAdmin() {
     document.getElementById('layar_login').style.display = 'none';
     document.getElementById('layar_role').style.display = 'none';
@@ -142,33 +138,24 @@ function tampilkanAdmin() {
 function muatTabelAdmin() {
     const tbody = document.getElementById('tabel_akun_admin');
     let daftarAkun = JSON.parse(localStorage.getItem('nh_akun_guru')) || [];
-    
-    if (daftarAkun.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding:15px; text-align:center; color:#64748b;">Belum ada guru yang mendaftar.</td></tr>';
+    if (!daftarAkun.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Belum ada guru yang mendaftar.</td></tr>';
         return;
     }
-
     tbody.innerHTML = '';
     daftarAkun.forEach((g, i) => {
-        tbody.innerHTML += `
-            <tr>
-                <td style="padding:8px; border:1px solid #a7f3d0;">${i + 1}</td>
-                <td style="padding:8px; border:1px solid #a7f3d0;"><strong>${g.nama}</strong></td>
-                <td style="padding:8px; border:1px solid #a7f3d0;">${g.user}</td>
-                <td style="padding:8px; border:1px solid #a7f3d0;">${g.mapel} (${g.tapel})</td>
-                <td style="padding:8px; border:1px solid #a7f3d0; font-family:monospace;">${g.pass}</td>
-                <td style="padding:8px; border:1px solid #a7f3d0;">
-                    <button class="btn-merah" style="padding:5px 10px; font-size:0.78rem;" onclick="hapusAkunGuru(${i})">Hapus</button>
-                </td>
-            </tr>
-        `;
+        tbody.innerHTML += `<tr>
+            <td>${i + 1}</td><td><strong>${g.nama}</strong></td><td>${g.user}</td>
+            <td>${g.mapel}</td><td style="font-family:monospace;">${g.pass}</td>
+            <td><button class="btn-merah" style="padding:4px 10px; font-size:0.78rem;" onclick="hapusAkunGuru(${i})">Hapus</button></td>
+        </tr>`;
     });
 }
 
-function hapusAkunGuru(index) {
+function hapusAkunGuru(i) {
     let daftarAkun = JSON.parse(localStorage.getItem('nh_akun_guru')) || [];
-    if (confirm(`Yakin ingin menghapus pendaftaran guru "${daftarAkun[index].nama}"?`)) {
-        daftarAkun.splice(index, 1);
+    if (confirm(`Hapus pendaftaran guru "${daftarAkun[i].nama}"?`)) {
+        daftarAkun.splice(i, 1);
         localStorage.setItem('nh_akun_guru', JSON.stringify(daftarAkun));
         muatTabelAdmin();
     }
@@ -180,12 +167,11 @@ function aksiLogout() {
     location.reload();
 }
 
-window.onload = function() {
-    muatDataMaster();
+window.onload = async function() {
+    await muatDataMaster();
     const sesi = JSON.parse(localStorage.getItem('nh_sesi_guru'));
     if (sesi) {
         if (sesi.role === 'Kepala Madrasah / Admin') tampilkanAdmin();
         else tampilkanDasbor(sesi);
     }
 };
-
